@@ -1,0 +1,108 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1110-g18392a46)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 12;
+:vpi_module "C:\iverilog\lib\ivl\system.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "C:\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "C:\iverilog\lib\ivl\va_math.vpi";
+S_000001f56107ee80 .scope module, "hybrid_multiplier_4bit_tb" "hybrid_multiplier_4bit_tb" 2 3;
+ .timescale -9 -12;
+v000001f5610db1c0_0 .var "a", 3 0;
+v000001f5610db760_0 .var "b", 3 0;
+v000001f5610db300_0 .net "product", 7 0, L_000001f5610daa40;  1 drivers
+S_000001f5610877e0 .scope module, "dut" "hybrid_multiplier_4bit" 2 10, 3 1 0, S_000001f56107ee80;
+ .timescale 0 0;
+    .port_info 0 /INPUT 4 "a";
+    .port_info 1 /INPUT 4 "b";
+    .port_info 2 /OUTPUT 8 "product";
+L_000001f56107cfc0 .functor AND 4, v000001f5610db1c0_0, L_000001f5610da540, C4<1111>, C4<1111>;
+L_000001f56107cf50 .functor AND 4, v000001f5610db1c0_0, L_000001f5610da400, C4<1111>, C4<1111>;
+L_000001f56107cd90 .functor AND 4, v000001f5610db1c0_0, L_000001f5610db620, C4<1111>, C4<1111>;
+L_000001f56107d420 .functor AND 4, v000001f5610db1c0_0, L_000001f5610dafe0, C4<1111>, C4<1111>;
+v000001f561076dd0_0 .net *"_ivl_1", 0 0, L_000001f5610db3a0;  1 drivers
+v000001f561077af0_0 .net *"_ivl_13", 0 0, L_000001f5610dae00;  1 drivers
+v000001f561077870_0 .net *"_ivl_14", 3 0, L_000001f5610db620;  1 drivers
+v000001f5610770f0_0 .net *"_ivl_19", 0 0, L_000001f5610da5e0;  1 drivers
+v000001f561076fb0_0 .net *"_ivl_2", 3 0, L_000001f5610da540;  1 drivers
+v000001f561077230_0 .net *"_ivl_20", 3 0, L_000001f5610dafe0;  1 drivers
+L_000001f5610dd898 .functor BUFT 1, C4<0000>, C4<0>, C4<0>, C4<0>;
+v000001f561077b90_0 .net/2u *"_ivl_24", 3 0, L_000001f5610dd898;  1 drivers
+L_000001f5610dd8e0 .functor BUFT 1, C4<000>, C4<0>, C4<0>, C4<0>;
+v000001f561077a50_0 .net/2u *"_ivl_28", 2 0, L_000001f5610dd8e0;  1 drivers
+L_000001f5610dd928 .functor BUFT 1, C4<0>, C4<0>, C4<0>, C4<0>;
+v000001f561077730_0 .net/2u *"_ivl_30", 0 0, L_000001f5610dd928;  1 drivers
+L_000001f5610dd970 .functor BUFT 1, C4<00>, C4<0>, C4<0>, C4<0>;
+v000001f561077c30_0 .net/2u *"_ivl_34", 1 0, L_000001f5610dd970;  1 drivers
+L_000001f5610dd9b8 .functor BUFT 1, C4<00>, C4<0>, C4<0>, C4<0>;
+v000001f561076e70_0 .net/2u *"_ivl_36", 1 0, L_000001f5610dd9b8;  1 drivers
+L_000001f5610dda00 .functor BUFT 1, C4<0>, C4<0>, C4<0>, C4<0>;
+v000001f5610772d0_0 .net/2u *"_ivl_40", 0 0, L_000001f5610dda00;  1 drivers
+L_000001f5610dda48 .functor BUFT 1, C4<000>, C4<0>, C4<0>, C4<0>;
+v000001f561077370_0 .net/2u *"_ivl_42", 2 0, L_000001f5610dda48;  1 drivers
+v000001f561077410_0 .net *"_ivl_46", 7 0, L_000001f5610db080;  1 drivers
+v000001f5610774b0_0 .net *"_ivl_48", 7 0, L_000001f5610dad60;  1 drivers
+v000001f561077550_0 .net *"_ivl_7", 0 0, L_000001f5610da720;  1 drivers
+v000001f5610775f0_0 .net *"_ivl_8", 3 0, L_000001f5610da400;  1 drivers
+v000001f5610777d0_0 .net "a", 3 0, v000001f5610db1c0_0;  1 drivers
+v000001f5610da4a0_0 .net "b", 3 0, v000001f5610db760_0;  1 drivers
+v000001f5610d9f00_0 .net "p0", 3 0, L_000001f56107cfc0;  1 drivers
+v000001f5610da680_0 .net "p1", 3 0, L_000001f56107cf50;  1 drivers
+v000001f5610d98c0_0 .net "p2", 3 0, L_000001f56107cd90;  1 drivers
+v000001f5610dacc0_0 .net "p3", 3 0, L_000001f56107d420;  1 drivers
+v000001f5610da040_0 .net "pp0", 7 0, L_000001f5610db440;  1 drivers
+v000001f5610d9be0_0 .net "pp1", 7 0, L_000001f5610da220;  1 drivers
+v000001f5610da360_0 .net "pp2", 7 0, L_000001f5610d9960;  1 drivers
+v000001f5610db260_0 .net "pp3", 7 0, L_000001f5610db4e0;  1 drivers
+v000001f5610da9a0_0 .net "product", 7 0, L_000001f5610daa40;  alias, 1 drivers
+L_000001f5610db3a0 .part v000001f5610db760_0, 0, 1;
+L_000001f5610da540 .concat [ 1 1 1 1], L_000001f5610db3a0, L_000001f5610db3a0, L_000001f5610db3a0, L_000001f5610db3a0;
+L_000001f5610da720 .part v000001f5610db760_0, 1, 1;
+L_000001f5610da400 .concat [ 1 1 1 1], L_000001f5610da720, L_000001f5610da720, L_000001f5610da720, L_000001f5610da720;
+L_000001f5610dae00 .part v000001f5610db760_0, 2, 1;
+L_000001f5610db620 .concat [ 1 1 1 1], L_000001f5610dae00, L_000001f5610dae00, L_000001f5610dae00, L_000001f5610dae00;
+L_000001f5610da5e0 .part v000001f5610db760_0, 3, 1;
+L_000001f5610dafe0 .concat [ 1 1 1 1], L_000001f5610da5e0, L_000001f5610da5e0, L_000001f5610da5e0, L_000001f5610da5e0;
+L_000001f5610db440 .concat [ 4 4 0 0], L_000001f56107cfc0, L_000001f5610dd898;
+L_000001f5610da220 .concat [ 1 4 3 0], L_000001f5610dd928, L_000001f56107cf50, L_000001f5610dd8e0;
+L_000001f5610d9960 .concat [ 2 4 2 0], L_000001f5610dd9b8, L_000001f56107cd90, L_000001f5610dd970;
+L_000001f5610db4e0 .concat [ 3 4 1 0], L_000001f5610dda48, L_000001f56107d420, L_000001f5610dda00;
+L_000001f5610db080 .arith/sum 8, L_000001f5610db440, L_000001f5610da220;
+L_000001f5610dad60 .arith/sum 8, L_000001f5610db080, L_000001f5610d9960;
+L_000001f5610daa40 .arith/sum 8, L_000001f5610dad60, L_000001f5610db4e0;
+    .scope S_000001f56107ee80;
+T_0 ;
+    %pushi/vec4 3, 0, 4;
+    %store/vec4 v000001f5610db1c0_0, 0, 4;
+    %pushi/vec4 4, 0, 4;
+    %store/vec4 v000001f5610db760_0, 0, 4;
+    %delay 10000, 0;
+    %vpi_call 2 21 "$display", "A=%d B=%d | Product=%d", v000001f5610db1c0_0, v000001f5610db760_0, v000001f5610db300_0 {0 0 0};
+    %pushi/vec4 5, 0, 4;
+    %store/vec4 v000001f5610db1c0_0, 0, 4;
+    %pushi/vec4 6, 0, 4;
+    %store/vec4 v000001f5610db760_0, 0, 4;
+    %delay 10000, 0;
+    %vpi_call 2 26 "$display", "A=%d B=%d | Product=%d", v000001f5610db1c0_0, v000001f5610db760_0, v000001f5610db300_0 {0 0 0};
+    %pushi/vec4 9, 0, 4;
+    %store/vec4 v000001f5610db1c0_0, 0, 4;
+    %pushi/vec4 7, 0, 4;
+    %store/vec4 v000001f5610db760_0, 0, 4;
+    %delay 10000, 0;
+    %vpi_call 2 31 "$display", "A=%d B=%d | Product=%d", v000001f5610db1c0_0, v000001f5610db760_0, v000001f5610db300_0 {0 0 0};
+    %pushi/vec4 15, 0, 4;
+    %store/vec4 v000001f5610db1c0_0, 0, 4;
+    %pushi/vec4 15, 0, 4;
+    %store/vec4 v000001f5610db760_0, 0, 4;
+    %delay 10000, 0;
+    %vpi_call 2 36 "$display", "A=%d B=%d | Product=%d", v000001f5610db1c0_0, v000001f5610db760_0, v000001f5610db300_0 {0 0 0};
+    %vpi_call 2 38 "$finish" {0 0 0};
+    %end;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "hybrid_multiplier_4bit_tb.v";
+    "hybrid_multiplier_4bit.v";

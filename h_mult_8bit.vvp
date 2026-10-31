@@ -1,0 +1,79 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1110-g18392a46)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 12;
+:vpi_module "C:\iverilog\lib\ivl\system.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "C:\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "C:\iverilog\lib\ivl\va_math.vpi";
+S_000002f4bcf39ae0 .scope module, "h_mult_8bit_tb" "h_mult_8bit_tb" 2 3;
+ .timescale -9 -12;
+v000002f4bce02e20_0 .var/s "a", 7 0;
+v000002f4bce02ec0_0 .var/s "b", 7 0;
+v000002f4bce02f60_0 .net/s "product", 15 0, L_000002f4bce03140;  1 drivers
+S_000002f4bcf39c70 .scope module, "uut" "h_mult_8bit" 2 10, 3 1 0, S_000002f4bcf39ae0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 8 "a";
+    .port_info 1 /INPUT 8 "b";
+    .port_info 2 /OUTPUT 16 "product";
+v000002f4bcf39e00_0 .net/s *"_ivl_0", 15 0, L_000002f4bce03000;  1 drivers
+v000002f4bce03520_0 .net/s *"_ivl_2", 15 0, L_000002f4bce030a0;  1 drivers
+v000002f4bce36010_0 .net/s "a", 7 0, v000002f4bce02e20_0;  1 drivers
+v000002f4bce02ce0_0 .net/s "b", 7 0, v000002f4bce02ec0_0;  1 drivers
+v000002f4bce02d80_0 .net/s "product", 15 0, L_000002f4bce03140;  alias, 1 drivers
+L_000002f4bce03000 .extend/s 16, v000002f4bce02e20_0;
+L_000002f4bce030a0 .extend/s 16, v000002f4bce02ec0_0;
+L_000002f4bce03140 .arith/mult 16, L_000002f4bce03000, L_000002f4bce030a0;
+    .scope S_000002f4bcf39ae0;
+T_0 ;
+    %vpi_call 2 18 "$monitor", "A=%d B=%d | H-Mult Product=%d", v000002f4bce02e20_0, v000002f4bce02ec0_0, v000002f4bce02f60_0 {0 0 0};
+    %pushi/vec4 3, 0, 8;
+    %store/vec4 v000002f4bce02e20_0, 0, 8;
+    %pushi/vec4 4, 0, 8;
+    %store/vec4 v000002f4bce02ec0_0, 0, 8;
+    %delay 10000, 0;
+    %pushi/vec4 253, 0, 8;
+    %store/vec4 v000002f4bce02e20_0, 0, 8;
+    %pushi/vec4 4, 0, 8;
+    %store/vec4 v000002f4bce02ec0_0, 0, 8;
+    %delay 10000, 0;
+    %pushi/vec4 5, 0, 8;
+    %store/vec4 v000002f4bce02e20_0, 0, 8;
+    %pushi/vec4 250, 0, 8;
+    %store/vec4 v000002f4bce02ec0_0, 0, 8;
+    %delay 10000, 0;
+    %pushi/vec4 251, 0, 8;
+    %store/vec4 v000002f4bce02e20_0, 0, 8;
+    %pushi/vec4 250, 0, 8;
+    %store/vec4 v000002f4bce02ec0_0, 0, 8;
+    %delay 10000, 0;
+    %pushi/vec4 25, 0, 8;
+    %store/vec4 v000002f4bce02e20_0, 0, 8;
+    %pushi/vec4 10, 0, 8;
+    %store/vec4 v000002f4bce02ec0_0, 0, 8;
+    %delay 10000, 0;
+    %pushi/vec4 231, 0, 8;
+    %store/vec4 v000002f4bce02e20_0, 0, 8;
+    %pushi/vec4 10, 0, 8;
+    %store/vec4 v000002f4bce02ec0_0, 0, 8;
+    %delay 10000, 0;
+    %pushi/vec4 127, 0, 8;
+    %store/vec4 v000002f4bce02e20_0, 0, 8;
+    %pushi/vec4 2, 0, 8;
+    %store/vec4 v000002f4bce02ec0_0, 0, 8;
+    %delay 10000, 0;
+    %pushi/vec4 128, 0, 8;
+    %store/vec4 v000002f4bce02e20_0, 0, 8;
+    %pushi/vec4 128, 0, 8;
+    %store/vec4 v000002f4bce02ec0_0, 0, 8;
+    %delay 10000, 0;
+    %vpi_call 2 53 "$finish" {0 0 0};
+    %end;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "h_mult_8bit_tb.v";
+    "h_mult_8bit.v";

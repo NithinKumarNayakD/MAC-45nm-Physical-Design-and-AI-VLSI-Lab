@@ -1,0 +1,149 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1110-g18392a46)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 12;
+:vpi_module "C:\iverilog\lib\ivl\system.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "C:\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "C:\iverilog\lib\ivl\va_math.vpi";
+S_000001f93d1bd5c0 .scope module, "h_reduction_8input_tb" "h_reduction_8input_tb" 2 3;
+ .timescale -9 -12;
+v000001f93d274c00_0 .var/s "p0", 15 0;
+v000001f93d274200_0 .var/s "p1", 15 0;
+v000001f93d274ac0_0 .var/s "p2", 15 0;
+v000001f93d2747a0_0 .var/s "p3", 15 0;
+v000001f93d274b60_0 .var/s "p4", 15 0;
+v000001f93d274700_0 .var/s "p5", 15 0;
+v000001f93d274660_0 .var/s "p6", 15 0;
+v000001f93d274e80_0 .var/s "p7", 15 0;
+v000001f93d2740c0_0 .net/s "reduction_out", 18 0, L_000001f93d2cf0e0;  1 drivers
+S_000001f93d1bd750 .scope module, "uut" "h_reduction_8input" 2 16, 3 1 0, S_000001f93d1bd5c0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 16 "p0";
+    .port_info 1 /INPUT 16 "p1";
+    .port_info 2 /INPUT 16 "p2";
+    .port_info 3 /INPUT 16 "p3";
+    .port_info 4 /INPUT 16 "p4";
+    .port_info 5 /INPUT 16 "p5";
+    .port_info 6 /INPUT 16 "p6";
+    .port_info 7 /INPUT 16 "p7";
+    .port_info 8 /OUTPUT 19 "reduction_out";
+v000001f93d243520_0 .net/s *"_ivl_0", 18 0, L_000001f93d274ca0;  1 drivers
+v000001f93d27cfb0_0 .net/s *"_ivl_10", 18 0, L_000001f93d274520;  1 drivers
+v000001f93d2430e0_0 .net/s *"_ivl_12", 18 0, L_000001f93d2cda60;  1 drivers
+v000001f93d26aef0_0 .net/s *"_ivl_14", 18 0, L_000001f93d2cdd80;  1 drivers
+v000001f93d26af90_0 .net/s *"_ivl_16", 18 0, L_000001f93d2ceb40;  1 drivers
+v000001f93d26b030_0 .net/s *"_ivl_18", 18 0, L_000001f93d2cdf60;  1 drivers
+v000001f93d26b0d0_0 .net/s *"_ivl_2", 18 0, L_000001f93d2748e0;  1 drivers
+v000001f93d26b170_0 .net/s *"_ivl_20", 18 0, L_000001f93d2cedc0;  1 drivers
+v000001f93d26b210_0 .net/s *"_ivl_22", 18 0, L_000001f93d2cd9c0;  1 drivers
+v000001f93d26b2b0_0 .net/s *"_ivl_24", 18 0, L_000001f93d2ce000;  1 drivers
+v000001f93d26b350_0 .net/s *"_ivl_26", 18 0, L_000001f93d2cdec0;  1 drivers
+v000001f93d26b3f0_0 .net/s *"_ivl_4", 18 0, L_000001f93d2742a0;  1 drivers
+v000001f93d26b490_0 .net/s *"_ivl_6", 18 0, L_000001f93d273f80;  1 drivers
+v000001f93d2745c0_0 .net/s *"_ivl_8", 18 0, L_000001f93d274340;  1 drivers
+v000001f93d274480_0 .net/s "p0", 15 0, v000001f93d274c00_0;  1 drivers
+v000001f93d274d40_0 .net/s "p1", 15 0, v000001f93d274200_0;  1 drivers
+v000001f93d274a20_0 .net/s "p2", 15 0, v000001f93d274ac0_0;  1 drivers
+v000001f93d274de0_0 .net/s "p3", 15 0, v000001f93d2747a0_0;  1 drivers
+v000001f93d274020_0 .net/s "p4", 15 0, v000001f93d274b60_0;  1 drivers
+v000001f93d2743e0_0 .net/s "p5", 15 0, v000001f93d274700_0;  1 drivers
+v000001f93d274160_0 .net/s "p6", 15 0, v000001f93d274660_0;  1 drivers
+v000001f93d274980_0 .net/s "p7", 15 0, v000001f93d274e80_0;  1 drivers
+v000001f93d274840_0 .net/s "reduction_out", 18 0, L_000001f93d2cf0e0;  alias, 1 drivers
+L_000001f93d274ca0 .extend/s 19, v000001f93d274c00_0;
+L_000001f93d2748e0 .extend/s 19, v000001f93d274200_0;
+L_000001f93d2742a0 .arith/sum 19, L_000001f93d274ca0, L_000001f93d2748e0;
+L_000001f93d273f80 .extend/s 19, v000001f93d274ac0_0;
+L_000001f93d274340 .arith/sum 19, L_000001f93d2742a0, L_000001f93d273f80;
+L_000001f93d274520 .extend/s 19, v000001f93d2747a0_0;
+L_000001f93d2cda60 .arith/sum 19, L_000001f93d274340, L_000001f93d274520;
+L_000001f93d2cdd80 .extend/s 19, v000001f93d274b60_0;
+L_000001f93d2ceb40 .arith/sum 19, L_000001f93d2cda60, L_000001f93d2cdd80;
+L_000001f93d2cdf60 .extend/s 19, v000001f93d274700_0;
+L_000001f93d2cedc0 .arith/sum 19, L_000001f93d2ceb40, L_000001f93d2cdf60;
+L_000001f93d2cd9c0 .extend/s 19, v000001f93d274660_0;
+L_000001f93d2ce000 .arith/sum 19, L_000001f93d2cedc0, L_000001f93d2cd9c0;
+L_000001f93d2cdec0 .extend/s 19, v000001f93d274e80_0;
+L_000001f93d2cf0e0 .arith/sum 19, L_000001f93d2ce000, L_000001f93d2cdec0;
+    .scope S_000001f93d1bd5c0;
+T_0 ;
+    %vpi_call 2 30 "$monitor", "P0=%d P1=%d P2=%d P3=%d P4=%d P5=%d P6=%d P7=%d | Reduction=%d", v000001f93d274c00_0, v000001f93d274200_0, v000001f93d274ac0_0, v000001f93d2747a0_0, v000001f93d274b60_0, v000001f93d274700_0, v000001f93d274660_0, v000001f93d274e80_0, v000001f93d2740c0_0 {0 0 0};
+    %pushi/vec4 10, 0, 16;
+    %store/vec4 v000001f93d274c00_0, 0, 16;
+    %pushi/vec4 20, 0, 16;
+    %store/vec4 v000001f93d274200_0, 0, 16;
+    %pushi/vec4 30, 0, 16;
+    %store/vec4 v000001f93d274ac0_0, 0, 16;
+    %pushi/vec4 40, 0, 16;
+    %store/vec4 v000001f93d2747a0_0, 0, 16;
+    %pushi/vec4 50, 0, 16;
+    %store/vec4 v000001f93d274b60_0, 0, 16;
+    %pushi/vec4 60, 0, 16;
+    %store/vec4 v000001f93d274700_0, 0, 16;
+    %pushi/vec4 70, 0, 16;
+    %store/vec4 v000001f93d274660_0, 0, 16;
+    %pushi/vec4 80, 0, 16;
+    %store/vec4 v000001f93d274e80_0, 0, 16;
+    %delay 10000, 0;
+    %pushi/vec4 65526, 0, 16;
+    %store/vec4 v000001f93d274c00_0, 0, 16;
+    %pushi/vec4 20, 0, 16;
+    %store/vec4 v000001f93d274200_0, 0, 16;
+    %pushi/vec4 65506, 0, 16;
+    %store/vec4 v000001f93d274ac0_0, 0, 16;
+    %pushi/vec4 40, 0, 16;
+    %store/vec4 v000001f93d2747a0_0, 0, 16;
+    %pushi/vec4 65486, 0, 16;
+    %store/vec4 v000001f93d274b60_0, 0, 16;
+    %pushi/vec4 60, 0, 16;
+    %store/vec4 v000001f93d274700_0, 0, 16;
+    %pushi/vec4 65466, 0, 16;
+    %store/vec4 v000001f93d274660_0, 0, 16;
+    %pushi/vec4 80, 0, 16;
+    %store/vec4 v000001f93d274e80_0, 0, 16;
+    %delay 10000, 0;
+    %pushi/vec4 65436, 0, 16;
+    %store/vec4 v000001f93d274c00_0, 0, 16;
+    %pushi/vec4 65336, 0, 16;
+    %store/vec4 v000001f93d274200_0, 0, 16;
+    %pushi/vec4 65236, 0, 16;
+    %store/vec4 v000001f93d274ac0_0, 0, 16;
+    %pushi/vec4 65136, 0, 16;
+    %store/vec4 v000001f93d2747a0_0, 0, 16;
+    %pushi/vec4 100, 0, 16;
+    %store/vec4 v000001f93d274b60_0, 0, 16;
+    %pushi/vec4 200, 0, 16;
+    %store/vec4 v000001f93d274700_0, 0, 16;
+    %pushi/vec4 300, 0, 16;
+    %store/vec4 v000001f93d274660_0, 0, 16;
+    %pushi/vec4 400, 0, 16;
+    %store/vec4 v000001f93d274e80_0, 0, 16;
+    %delay 10000, 0;
+    %pushi/vec4 127, 0, 16;
+    %store/vec4 v000001f93d274c00_0, 0, 16;
+    %pushi/vec4 127, 0, 16;
+    %store/vec4 v000001f93d274200_0, 0, 16;
+    %pushi/vec4 127, 0, 16;
+    %store/vec4 v000001f93d274ac0_0, 0, 16;
+    %pushi/vec4 127, 0, 16;
+    %store/vec4 v000001f93d2747a0_0, 0, 16;
+    %pushi/vec4 127, 0, 16;
+    %store/vec4 v000001f93d274b60_0, 0, 16;
+    %pushi/vec4 127, 0, 16;
+    %store/vec4 v000001f93d274700_0, 0, 16;
+    %pushi/vec4 127, 0, 16;
+    %store/vec4 v000001f93d274660_0, 0, 16;
+    %pushi/vec4 127, 0, 16;
+    %store/vec4 v000001f93d274e80_0, 0, 16;
+    %delay 10000, 0;
+    %vpi_call 2 79 "$finish" {0 0 0};
+    %end;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "h_reduction_8input_tb.v";
+    "h_reduction_8input.v";

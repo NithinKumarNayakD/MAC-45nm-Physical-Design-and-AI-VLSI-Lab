@@ -1,0 +1,103 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1110-g18392a46)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision + 0;
+:vpi_module "C:\iverilog\lib\ivl\system.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "C:\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "C:\iverilog\lib\ivl\va_math.vpi";
+S_000001f3c06b6540 .scope module, "paper_approx_compressor_4to2_tb" "paper_approx_compressor_4to2_tb" 2 1;
+ .timescale 0 0;
+v000001f3c06c40f0_0 .net "carry", 0 0, L_000001f3c0714d20;  1 drivers
+v000001f3c06c4190_0 .net "sum", 0 0, L_000001f3c07149a0;  1 drivers
+v000001f3c06c49b0_0 .var "x1", 0 0;
+v000001f3c06c47d0_0 .var "x2", 0 0;
+v000001f3c06c4d70_0 .var "x3", 0 0;
+v000001f3c06c4910_0 .var "x4", 0 0;
+S_000001f3c06b6b20 .scope module, "uut" "paper_approx_compressor_4to2" 2 6, 3 1 0, S_000001f3c06b6540;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "x1";
+    .port_info 1 /INPUT 1 "x2";
+    .port_info 2 /INPUT 1 "x3";
+    .port_info 3 /INPUT 1 "x4";
+    .port_info 4 /OUTPUT 1 "sum";
+    .port_info 5 /OUTPUT 1 "carry";
+L_000001f3c06937d0 .functor XOR 1, v000001f3c06c49b0_0, v000001f3c06c47d0_0, C4<0>, C4<0>;
+L_000001f3c0714930 .functor XOR 1, v000001f3c06c4d70_0, v000001f3c06c4910_0, C4<0>, C4<0>;
+L_000001f3c07149a0 .functor XOR 1, L_000001f3c06937d0, L_000001f3c0714930, C4<0>, C4<0>;
+L_000001f3c0714a10 .functor AND 1, v000001f3c06c49b0_0, v000001f3c06c47d0_0, C4<1>, C4<1>;
+L_000001f3c0714b60 .functor AND 1, v000001f3c06c4d70_0, v000001f3c06c4910_0, C4<1>, C4<1>;
+L_000001f3c0714d20 .functor OR 1, L_000001f3c0714a10, L_000001f3c0714b60, C4<0>, C4<0>;
+v000001f3c06935b0_0 .net *"_ivl_0", 0 0, L_000001f3c06937d0;  1 drivers
+v000001f3c06c6580_0 .net *"_ivl_2", 0 0, L_000001f3c0714930;  1 drivers
+v000001f3c06b66d0_0 .net *"_ivl_6", 0 0, L_000001f3c0714a10;  1 drivers
+v000001f3c06b6770_0 .net *"_ivl_8", 0 0, L_000001f3c0714b60;  1 drivers
+v000001f3c06b6cb0_0 .net "carry", 0 0, L_000001f3c0714d20;  alias, 1 drivers
+v000001f3c06b6d50_0 .net "sum", 0 0, L_000001f3c07149a0;  alias, 1 drivers
+v000001f3c06b6df0_0 .net "x1", 0 0, v000001f3c06c49b0_0;  1 drivers
+v000001f3c0692ce0_0 .net "x2", 0 0, v000001f3c06c47d0_0;  1 drivers
+v000001f3c0692d80_0 .net "x3", 0 0, v000001f3c06c4d70_0;  1 drivers
+v000001f3c06c4e10_0 .net "x4", 0 0, v000001f3c06c4910_0;  1 drivers
+    .scope S_000001f3c06b6540;
+T_0 ;
+    %vpi_call 2 17 "$display", "X1 X2 X3 X4 | Sum Carry" {0 0 0};
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v000001f3c06c49b0_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v000001f3c06c47d0_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v000001f3c06c4d70_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v000001f3c06c4910_0, 0, 1;
+    %delay 10, 0;
+    %vpi_call 2 20 "$display", "%b  %b  %b  %b  |  %b    %b", v000001f3c06c49b0_0, v000001f3c06c47d0_0, v000001f3c06c4d70_0, v000001f3c06c4910_0, v000001f3c06c4190_0, v000001f3c06c40f0_0 {0 0 0};
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v000001f3c06c49b0_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v000001f3c06c47d0_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v000001f3c06c4d70_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v000001f3c06c4910_0, 0, 1;
+    %delay 10, 0;
+    %vpi_call 2 24 "$display", "%b  %b  %b  %b  |  %b    %b", v000001f3c06c49b0_0, v000001f3c06c47d0_0, v000001f3c06c4d70_0, v000001f3c06c4910_0, v000001f3c06c4190_0, v000001f3c06c40f0_0 {0 0 0};
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v000001f3c06c49b0_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v000001f3c06c47d0_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v000001f3c06c4d70_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v000001f3c06c4910_0, 0, 1;
+    %delay 10, 0;
+    %vpi_call 2 28 "$display", "%b  %b  %b  %b  |  %b    %b", v000001f3c06c49b0_0, v000001f3c06c47d0_0, v000001f3c06c4d70_0, v000001f3c06c4910_0, v000001f3c06c4190_0, v000001f3c06c40f0_0 {0 0 0};
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v000001f3c06c49b0_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v000001f3c06c47d0_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v000001f3c06c4d70_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v000001f3c06c4910_0, 0, 1;
+    %delay 10, 0;
+    %vpi_call 2 32 "$display", "%b  %b  %b  %b  |  %b    %b", v000001f3c06c49b0_0, v000001f3c06c47d0_0, v000001f3c06c4d70_0, v000001f3c06c4910_0, v000001f3c06c4190_0, v000001f3c06c40f0_0 {0 0 0};
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v000001f3c06c49b0_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v000001f3c06c47d0_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v000001f3c06c4d70_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v000001f3c06c4910_0, 0, 1;
+    %delay 10, 0;
+    %vpi_call 2 36 "$display", "%b  %b  %b  %b  |  %b    %b", v000001f3c06c49b0_0, v000001f3c06c47d0_0, v000001f3c06c4d70_0, v000001f3c06c4910_0, v000001f3c06c4190_0, v000001f3c06c40f0_0 {0 0 0};
+    %vpi_call 2 39 "$finish" {0 0 0};
+    %end;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "paper_approx_compressor_4to2_tb.v";
+    "paper_approx_compressor_4to2.v";
