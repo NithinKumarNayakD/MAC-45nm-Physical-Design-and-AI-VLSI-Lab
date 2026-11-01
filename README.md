@@ -62,6 +62,12 @@ A comparative physical design and logic synthesis implementation of an 8-input M
 
 ---
 
+##  4.  Cross-Platform Analysis: 45nm ASIC vs. Xilinx FPGA
+
+* **45nm Standard-Cell ASIC:** The approximate compressor logic decomposes into discrete gates (NAND/NOR/XOR), increasing post-route cell count (+83.8%) and routing congestion.
+* **Xilinx 7-Series FPGA:** Vivado packs combinational equations into flexible 6-input Look-Up Tables (LUT6), effectively absorbing Boolean irregularities and bridging the utilization gap between exact and approximate architectures.
+
+
 ## 📁 Repository Directory Structure
 
 ```text
@@ -122,4 +128,14 @@ A comparative physical design and logic synthesis implementation of an 8-input M
 │       ├── constraints_exact.sdc      # Exact MAC boundary timing constraints
 │       ├── genus_approx.tcl           # Genus synthesis batch script (approx)
 │       └── genus_exact.tcl            # Genus synthesis batch script (exact)
+├── fpga/
+│   ├── constraints/
+│   │   └── mac_timing.xdc             # Xilinx Design Constraints (XDC)
+│   ├── reports/
+│   │   ├── approx/                    # Vivado LUT utilization & timing reports
+│   │   └── exact/                     # Vivado LUT utilization & timing reports
+│   └── scripts/
+│       ├── run_vivado_approx.tcl      # Batch non-project flow (Approx MAC)
+│       └── run_vivado_exact.tcl       # Batch non-project flow (Exact MAC)
+
 └── README.md                          # Production sign-off documentation & PPA analysis
