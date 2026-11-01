@@ -1,0 +1,25 @@
+﻿# Cadence EDA temporary files & logs
+*.cmd*
+*.log*
+*.jou
+innovus.cmd*
+genus.cmd*
+genus.log*
+.cadence/
+
+# Simulation dumps & intermediate files
+*.vcd
+*.vpd
+*.fsdb
+*.vvp
+*.o
+
+# Innovus intermediate database directories
+*.enc.dat/
+*.enc/
+
+# Windows / OS metadata
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
