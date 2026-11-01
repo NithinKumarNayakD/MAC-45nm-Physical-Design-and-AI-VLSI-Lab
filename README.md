@@ -1,73 +1,101 @@
 # 45nm ASIC Physical Design: Exact vs. Approximate MAC Architecture
 
-Comparative RTL-to-GDSII physical implementation and Power-Performance-Area (PPA) sign-off analysis of an Exact MAC unit (`h_mac`) versus an Approximate MAC unit (`paper_h_mac_approx`) using Cadence Genus and Innovus in a 45nm CMOS standard cell library.
+A comparative physical design and logic synthesis implementation of an 8-input Multiply-Accumulate (MAC) accelerator comparing an **Exact Architecture (`h_mac`)** against an **Approximate Architecture (`paper_h_mac_approx`)** using a **45nm CMOS standard-cell library** in **Cadence Genus** and **Cadence Innovus**.
 
 ---
 
-## Architectural Overview
+## 📊 Post-Route PPA & Sign-Off Summary
 
-* **Exact MAC (`h_mac`):** Standard 8-bit multiplier stage utilizing accurate partial product generation and exact reduction logic paired with an accurate accumulation stage.
-* **Approximate MAC (`paper_h_mac_approx`):** Incorporates approximate 4:2 compressors and segmented reduction schemes in the lower-order bit positions to target energy-efficient, error-resilient workloads.
+* **Technology Node:** 45nm CMOS Standard Cell Library (`slow_vdd1v0_basicCells`)[cite: 24]
+* **Operating Supply:** Nominal 0.9V – 1.0V[cite: 24]
+* **Design Type:** Combinational Datapath (CTS Bypassed)[cite: 24]
 
----
+| Metric / Parameter | Exact MAC (`h_mac`) | Approx MAC (`paper_h_mac_approx`) | Delta / Trade-off |
+| :--- | :---: | :---: | :---: |
+| **Logic Cell Count (Post-Route)** | **1,219 instances**[cite: 24] | 2,241 instances[cite: 24] | +83.8% logic cell overhead[cite: 24] |
+| **Silicon Core Area** | **3,216.852 µm²**[cite: 24] | 5,123.160 µm²[cite: 24] | +59.2% area increase[cite: 24] |
+| **Synthesis Gate Count** | 1,219 cells[cite: 12] | 2,182 cells[cite: 19] | High gate count in approx[cite: 19] |
+| **Synthesis Cell Area** | 3,216.852 µm²[cite: 12] | 5,045.184 µm²[cite: 19] | 56.8% synthesis area increase[cite: 12, 19] |
+| **Total Post-Route Power** | **0.09943 mW**[cite: 24] | *Pending Sign-off*[cite: 24] | Optimized datapath power[cite: 24] |
+| ↳ *Internal Power* | 0.05173 mW (52.03%)[cite: 24] | *Pending Sign-off*[cite: 24] | — |
+| ↳ *Switching Power* | 0.04764 mW (47.91%)[cite: 24] | *Pending Sign-off*[cite: 24] | — |
+| ↳ *Leakage Power* | 58.36 nW (0.059%)[cite: 24] | *Pending Sign-off*[cite: 24] | — |
+| **Total Capacitance** | **3.15609 pF**[cite: 24] | *Pending Sign-off*[cite: 24] | Lower parasitic load[cite: 24] |
+| **Design Rule Check (DRC)** | **0 Violations (Clean)**[cite: 24] | **0 Violations (Clean)**[cite: 24] | Production Sign-off[cite: 24] |
+| **LVS / Connectivity** | **0 Violations (Clean)**[cite: 24] | **0 Violations (Clean)**[cite: 24] | Production Sign-off[cite: 24] |
 
-## Sign-Off PPA Comparison (45nm Node)
-
-All post-route physical design metrics extracted from Cadence Innovus 21.15 using the TSMC 45nm `slow_vdd1v0_basicCells` standard cell corner at 0.9V nominal supply:
-
-| Metric / Parameter | Exact MAC (`h_mac`) | Approximate MAC (`paper_h_mac_approx`) | Comparison / Remarks |
-| :--- | :--- | :--- | :--- |
-| **Technology Node** | TSMC 45nm CMOS | TSMC 45nm CMOS | Planar bulk standard cell |
-| **Operating Voltage** | 0.9 V | 0.9 V | Nominal operating rail |
-| **Logic Cell Count** | 1,219 instances | 2,241 instances | +83.8% logic complexity in mapped cells |
-| **Silicon Area** | 3,216.852 µm² | 5,123.160 µm² | +59.2% physical area overhead |
-| **Total Power** | 0.09943 mW (99.43 µW) | Pending sign-off run | Combinational datapath at 0.9V worst-case PVT |
-| **Internal Power** | 0.05173 mW (52.03%) | Pending sign-off run | Standard cell internal switching |
-| **Switching Power** | 0.04764 mW (47.91%) | Pending sign-off run | Interconnect wire charging |
-| **Leakage Power** | 58.36 nW (0.059%) | Pending sign-off run | Planar CMOS static leakage |
-| **Total Capacitance** | 3.15609 pF | Pending sign-off run | Summed pin and interconnect capacitance |
-| **Geometry (DRC)** | 0 Violations (Clean) | 0 Violations (Clean) | Verified via `verifyGeometry` |
-| **Connectivity (LVS)** | 0 Violations (Clean) | 0 Violations (Clean) | Verified via `verifyConnectivity` |
-| **CTS Execution** | Bypassed | Bypassed | Purely combinational datapath (0 sequential sinks) |
+> **Key Architectural Insight:**  
+> The Exact MAC synthesizes into dense, regular compound standard-cell macros (`ADDFX1`), whereas the approximate 4:2 compressor scheme disrupts synthesis carry-propagation symmetry, forcing the logic synthesis engine to decompose into discrete NAND/NOR/XOR primitives that expand cell count and routing tracks[cite: 24].
 
 ---
 
-## Key Physical Design Takeaways
+## 🛠 EDA Flow & Implementation Snapshots
 
-1. **Cell Count & Area Trade-Off:** The exact MAC architecture synthesizes efficiently into monolithic compound full-adder cells (`ADDFX1`), whereas the approximate logic breaks symmetry and decomposes into thousands of discrete primitive gates (NAND, NOR, XOR), leading to higher routing congestion and area overhead.
-2. **CTS Bypass Rationale:** Both MAC macros function as purely combinational arithmetic blocks situated between pipeline boundary registers. Omitting CTS prevents the physical synthesis engine from inserting redundant clock buffers and artificial tree networks.
+### 1. Logic Synthesis (Cadence Genus 21.1)
+
+| Verification / Report | Exact MAC (`h_mac`) | Approximate MAC (`paper_h_mac_approx`) |
+| :--- | :---: | :---: |
+| **Gate-Level Schematic** | ![Exact Schematic](docs/images/exact/exact_mac_schematic.png) | ![Approx Schematic](docs/images/approx/approx_mac_schematic.png) |
+| **Critical Path Timing** | ![Exact Timing](docs/images/exact/exact_mac_timing_report.png) | ![Approx Timing](docs/images/approx/approx_mac_timing_report.png) |
+| **Power Breakdown** | ![Exact Power](docs/images/exact/exact_mac_power_report.png) | ![Approx Power](docs/images/approx/approx_mac_power_report.png) |
+| **Gate Count & Area** | ![Exact Area](docs/images/exact/exact_mac_area_report.png) | ![Approx Area](docs/images/approx/approx_mac_area_report.png) |
 
 ---
 
-## Repository Structure
+### 2. Physical Design & Sign-Off (Cadence Innovus 21.15)
+
+| Physical Step | Exact MAC (`h_mac`) | Approximate MAC (`paper_h_mac_approx`) |
+| :--- | :---: | :---: |
+| **Standard-Cell Rows** | ![Exact Floorplan](docs/images/exact/exact_mac_floorplan_row.png) | ![Approx Floorplan](docs/images/approx/approx_mac_floorplan_rows.png) |
+| **Core Power Rings** | ![Exact Rings](docs/images/exact/exact_mac_power_rings.png) | ![Approx Rings](docs/images/approx/approx_mac_power_rings.png) |
+| **Power Stripes** | ![Exact Stripes](docs/images/exact/exact_mac_power_stripes.png) | ![Approx Stripes](docs/images/approx/approx_mac_power_stripes.png) |
+| **Power Mesh / Special Route** | ![Exact Mesh](docs/images/exact/exact_mac_power_grid.png) | ![Approx Special Route](docs/images/approx/approx_mac_special_route.png) |
+| **Fully Routed Layout** | ![Exact Layout](docs/images/exact/exact_mac_layout_routed.png) | ![Approx Layout](docs/images/approx/approx_mac_layout_routed.png) |
+
+---
+
+### 3. Functional Simulation & Waveforms
+
+| Exact MAC Verification (`mac_out`) | Approximate MAC Sign-off Waveform |
+| :---: | :---: |
+| ![Exact Waveform](docs/images/exact/exact_mac_waveform.png) | ![Approx Waveform](docs/images/approx/approx_mac_waveform.png) |
+
+---
+
+## 📁 Repository Directory Structure
 
 ```text
-MAC-45nm-physical-design/
+├── docs/
+│   ├── images/
+│   │   ├── approx/                    # Genus & Innovus approx snapshots
+│   │   └── exact/                     # Genus & Innovus exact snapshots
+│   └── comparison_report.txt          # Post-route sign-off data log
+├── physical_design/
+│   ├── gds/                           # Final tapeout layout stream files
+│   ├── netlist/                       # Post-route Verilog netlists
+│   ├── reports/
+│   │   ├── approx/                    # DRC, LVS, Area, Power reports
+│   │   └── exact/                     # DRC, LVS, Area, Power reports
+│   └── spef/                          # Post-route parasitic extractions
 ├── rtl/
-│   ├── exact/               # Exact MAC, Dadda/Baugh-Wooley multipliers, full/half adders
-│   └── approx/              # Approximate compressors and truncated reduction stages
-├── sim/                     # Verification testbenches and execution scripts
-├── synthesis/               # Cadence Genus TCL scripts and SDC timing constraints
-├── physical_design/         # Cadence Innovus floorplanning, placement, and routing scripts
-└── docs/                    # PPA sign-off metrics, waveforms, and layout captures
-
----
-
----
-
-## Functional Verification & SimVision Waveforms
-
-Simulations executed in Cadence SimVision verifying the 8-input parallel MAC datapath with inputs $a_i = 5$, $b_i = -6$, and $\text{acc\_in} = 0$:
-
-### 1. Exact MAC Output (`mac_out = -240`)
-$$\text{Expected Result} = 8 \times (5 \times -6) + 0 = -240$$
-
-![Exact MAC Waveform](docs/images/exact_mac_waveform.png)
-
----
-
-### 2. Approximate MAC Output (`mac_out = -208`)
-* **Simulated Output:** `-208`
-* **Error Delta:** $+32$ ($13.33\%$ relative error), resulting from lower-order approximate 4:2 compressor reduction.
-
-![Approx MAC Waveform](docs/images/approx_mac_waveform.png)
+│   ├── approx/                        # Production Approximate MAC hierarchy
+│   │   ├── approx_compressor_4to2.v
+│   │   ├── paper_h_mac_approx.v
+│   │   └── paper_h_mult_approx_8bit.v
+│   └── exact/                         # Production Exact MAC hierarchy
+│       ├── full_adder.v
+│       ├── half_adder.v
+│       ├── h_mac.v
+│       ├── h_mult_8bit.v
+│       └── h_reduction_8input.v
+├── sim/
+│   ├── approx/
+│   │   └── paper_h_mac_approx_tb.v    # Top-level sign-off testbench
+│   └── exact/
+│       └── h_mac_tb.v                 # Top-level sign-off testbench
+├── synthesis/
+│   └── scripts/
+│       ├── constraints.sdc            # Timing constraint clock & delay bounds
+│       ├── genus_approx.tcl           # Genus synthesis batch script (approx)
+│       └── genus_exact.tcl            # Genus synthesis batch script (exact)
+└── README.md
