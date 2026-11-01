@@ -1,5 +1,5 @@
-﻿# SDC Constraints for 45nm Combinational MAC Macro
-current_design h_mac
+# SDC Constraints for 45nm Combinational Approximate MAC (paper_h_mac_approx)
+current_design paper_h_mac_approx
 
 # Set Operating Conditions
 set_operating_conditions -library slow_vdd1v0_basicCells

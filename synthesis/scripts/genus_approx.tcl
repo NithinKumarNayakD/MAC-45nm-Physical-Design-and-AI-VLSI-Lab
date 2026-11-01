@@ -1,29 +1,26 @@
-﻿# Cadence Genus Synthesis Script: Approximate MAC (paper_h_mac_approx)
-set_db init_lib_search_path /tools/pdk/tsmc45/lib/
-set_db init_hdl_search_path {../../rtl/exact/ ../../rtl/approx/}
+﻿# Cadence Genus Synthesis Script - Approximate MAC (paper_h_mac_approx)
+set_db / .library {slow_vdd1v0_basicCells.lib}
 
-# Read Target Standard Cell Library
-read_libs slow_vdd1v0_basicCells.lib
+# Read RTL Hierarchy
+read_hdl -v2001 {
+    rtl/approx/approx_compressor_4to2.v
+    rtl/approx/paper_h_mult_approx_8bit.v
+    rtl/approx/paper_h_mac_approx.v
+}
 
-# Read RTL Designs
-read_hdl {h_reduction_8input.v paper_h_mult_approx_8bit.v paper_h_mac_approx.v}
-
-# Elaborate and Bind
+# Elaborate Design
 elaborate paper_h_mac_approx
-init_design
 
-# Read Constraints
-read_sdc ./scripts/constraints.sdc
+# Read Architecture-Specific Constraints
+read_sdc synthesis/scripts/constraints_approx.sdc
 
-# Synthesis Optimization
+# Synthesis Stages
 syn_generic
 syn_map
 syn_opt
 
-# Write Synthesis Reports
-report_area > ../reports/area_approx_synth.rpt
-report_power > ../reports/power_approx_synth.rpt
-report_timing > ../reports/timing_approx_synth.rpt
-
-# Export Synthesized Netlist
-write_hdl > ../approx_mac_synth_netlist.v
+# Export Gate Netlist and Reports
+write_hdl > synthesis/paper_h_mac_approx_synth.v
+report_area > synthesis/area_approx.rpt
+report_power > synthesis/power_approx.rpt
+report_gates > synthesis/gates_approx.rpt
