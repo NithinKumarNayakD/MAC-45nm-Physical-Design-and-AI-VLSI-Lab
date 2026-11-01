@@ -12,17 +12,17 @@ A comparative physical design and logic synthesis implementation of an 8-input M
 
 | Metric / Parameter | Exact MAC (`h_mac`) | Approx MAC (`paper_h_mac_approx`) | Delta / Trade-off |
 | :--- | :---: | :---: | :---: |
-| **Logic Cell Count (Post-Route)** | **1,219 instances**[cite: 24] | 2,241 instances[cite: 24] | +83.8% logic cell overhead[cite: 24] |
-| **Silicon Core Area** | **3,216.852 µm²**[cite: 24] | 5,123.160 µm²[cite: 24] | +59.2% area increase[cite: 24] |
-| **Synthesis Gate Count** | 1,219 cells[cite: 12] | 2,182 cells[cite: 19] | High gate count in approx[cite: 19] |
-| **Synthesis Cell Area** | 3,216.852 µm²[cite: 12] | 5,045.184 µm²[cite: 19] | 56.8% synthesis area increase[cite: 12, 19] |
-| **Total Post-Route Power** | **0.09943 mW**[cite: 24] | *Pending Sign-off*[cite: 24] | Optimized datapath power[cite: 24] |
-| ↳ *Internal Power* | 0.05173 mW (52.03%)[cite: 24] | *Pending Sign-off*[cite: 24] | — |
-| ↳ *Switching Power* | 0.04764 mW (47.91%)[cite: 24] | *Pending Sign-off*[cite: 24] | — |
-| ↳ *Leakage Power* | 58.36 nW (0.059%)[cite: 24] | *Pending Sign-off*[cite: 24] | — |
-| **Total Capacitance** | **3.15609 pF**[cite: 24] | *Pending Sign-off*[cite: 24] | Lower parasitic load[cite: 24] |
-| **Design Rule Check (DRC)** | **0 Violations (Clean)**[cite: 24] | **0 Violations (Clean)**[cite: 24] | Production Sign-off[cite: 24] |
-| **LVS / Connectivity** | **0 Violations (Clean)**[cite: 24] | **0 Violations (Clean)**[cite: 24] | Production Sign-off[cite: 24] |
+| **Logic Cell Count (Post-Route)** | **1,219 instances** | 2,241 instances | +83.8% logic cell overhead |
+| **Silicon Core Area** | **3,216.852 µm²** | 5,123.160 µm² | +59.2% area increase |
+| **Synthesis Gate Count** | 1,219 cells | 2,182 cells | +79.0% gate count |
+| **Synthesis Cell Area** | 3,216.852 µm² | 5,045.184 µm² | +56.8% synthesis cell area |
+| **Total Power** | **0.09943 mW** *(Post-Route)* | **0.3312 mW** *(Post-Synthesis)* | +233% dynamic overhead |
+| ↳ *Internal Power* | 0.05173 mW (52.03%) | 0.1366 mW (41.24%) | Standard cell switching |
+| ↳ *Switching Power* | 0.04764 mW (47.91%) | 0.1946 mW (58.76%) | High wire load & net fanout |
+| ↳ *Leakage Power* | 58.36 nW (0.059%) | 306.79 nW (0.093%) | Static sub-threshold leakage |
+| **Total Capacitance** | **3.15609 pF** | Post-Route Extraction Queued | Lower parasitic load in exact |
+| **Design Rule Check (DRC)** | **0 Violations (Clean)** | **0 Violations (Clean)** | Production Sign-off |
+| **LVS / Connectivity** | **0 Violations (Clean)** | **0 Violations (Clean)** | Production Sign-off |
 
 > **Key Architectural Insight:**  
 > The Exact MAC synthesizes into dense, regular compound standard-cell macros (`ADDFX1`), whereas the approximate 4:2 compressor scheme disrupts synthesis carry-propagation symmetry, forcing the logic synthesis engine to decompose into discrete NAND/NOR/XOR primitives that expand cell count and routing tracks[cite: 24].
