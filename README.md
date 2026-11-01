@@ -116,10 +116,10 @@ A comparative physical design and logic synthesis implementation of an 8-input M
 │   │   └── h_mac_tb.v                 # Exact MAC verification testbench
 │   ├── run_sim_approx.bat             # Automated batch simulation runner (Approx)
 │   └── run_sim_exact.bat              # Automated batch simulation runner (Exact)
-├── synthesis/
+├├── synthesis/
 │   └── scripts/
-│       ├── constraints.sdc            # SDC timing and clock delay bounds
+│       ├── constraints_approx.sdc     # Approximate MAC boundary timing constraints
+│       ├── constraints_exact.sdc      # Exact MAC boundary timing constraints
 │       ├── genus_approx.tcl           # Genus synthesis batch script (approx)
-│       ├── genus_exact.tcl            # Genus synthesis batch script (exact)
-│       └── run_genus.sh               # Batch shell script for Genus execution
+│       └── genus_exact.tcl            # Genus synthesis batch script (exact)
 └── README.md                          # Production sign-off documentation & PPA analysis
