@@ -1,0 +1,2232 @@
+
+Cadence Innovus(TM) Implementation System.
+Copyright 2021 Cadence Design Systems, Inc. All rights reserved worldwide.
+
+Version:	v21.15-s110_1, built Fri Sep 23 13:08:12 PDT 2022
+Options:	
+Date:		Sat Oct 24 13:49:46 2026
+Host:		cad11 (x86_64 w/Linux 4.18.0-425.3.1.el8.x86_64) (6cores*12cpus*Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz 12288KB)
+OS:		Red Hat Enterprise Linux release 8.7 (Ootpa)
+
+License:
+		[13:49:47.411617] Configured Lic search path (21.01-s002): 5280@172.16.16.28
+
+		invs	Innovus Implementation System	21.1	checkout succeeded
+		8 CPU jobs allowed with the current license(s). Use setMultiCpuUsage to set your required CPU count.
+Change the soft stacksize limit to 0.2%RAM (31 mbytes). Set global soft_stack_size_limit to change the value.
+
+**INFO:  MMMC transition support version v31-84 
+
+<CMD> set_global _enable_mmmc_by_default_flow      $CTE::mmmc_default
+<CMD> suppressMessage ENCEXT-2799
+<CMD> getVersion
+<CMD> getVersion
+<CMD> getVersion
+[INFO] Loading PVS 22.20 fill procedures
+<CMD> win
+**WARN: (IMPOAX-793):	Problem in processing library definition file /home/vlsi11/nithin_project2/EXACT_MAC_PROJECT/cds.lib - *WARNING* '/home/vlsi11/nithin_project2/EXACT_MAC_PROJECT/cds.lib', Line 2: Cannot find file '$CDS_INST_DIR/tools/inca/files/cds.lib'.
+.
+**WARN: (IMPOAX-793):	Problem in processing library definition file /home/vlsi11/nithin_project2/EXACT_MAC_PROJECT/cds.lib - *WARNING* '/home/vlsi11/nithin_project2/EXACT_MAC_PROJECT/cds.lib', Line 2: Skipping: '$CDS_INST_DIR/tools/inca/files/cds.lib'.
+**WARN: (IMPOAX-793):	Problem in processing library definition file /home/vlsi11/nithin_project2/EXACT_MAC_PROJECT/cds.lib - 
+.
+<CMD> set init_gnd_net VSS
+<CMD> set init_lef_file {../foundary/gsclib045_tech.lef ../foundary/gsclib045_macro.lef}
+<CMD> set init_design_settop 0
+<CMD> set init_verilog netlist.v
+<CMD> set init_mmmc_file Default1.view
+<CMD> set init_pwr_net VDD
+<CMD> init_design
+#% Begin Load MMMC data ... (date=10/24 13:56:52, mem=1034.7M)
+#% End Load MMMC data ... (date=10/24 13:56:52, total cpu=0:00:00.0, real=0:00:00.0, peak res=1035.1M, current mem=1035.1M)
+Default_rc_corner
+
+Loading LEF file ../foundary/gsclib045_tech.lef ...
+
+Loading LEF file ../foundary/gsclib045_macro.lef ...
+Set DBUPerIGU to M2 pitch 400.
+**WARN: (IMPLF-200):	Pin 'A' in macro 'ANTENNA' has no ANTENNAGATEAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+Type 'man IMPLF-200' for more detail.
+
+##  Check design process and node:  
+##  Both design process and tech node are not set.
+
+Loading view definition file from Default1.view
+Reading MAX_TIMING timing library '/home/vlsi11/nithin_project2/foundary/slow_vdd1v0_basicCells.lib' ...
+**WARN: (TECHLIB-302):	No function defined for cell 'ANTENNA'. The cell will only be used for analysis. (File /home/vlsi11/nithin_project2/foundary/slow_vdd1v0_basicCells.lib)
+Read 480 cells in library 'slow_vdd1v0' 
+Reading MIN_TIMING timing library '/home/vlsi11/nithin_project2/foundary/fast_vdd1v0_basicCells.lib' ...
+**WARN: (TECHLIB-302):	No function defined for cell 'ANTENNA'. The cell will only be used for analysis. (File /home/vlsi11/nithin_project2/foundary/fast_vdd1v0_basicCells.lib)
+Read 480 cells in library 'fast_vdd1v0' 
+*** End library_loading (cpu=0.01min, real=0.02min, mem=32.9M, fe_cpu=1.28min, fe_real=7.12min, fe_mem=1073.5M) ***
+#% Begin Load netlist data ... (date=10/24 13:56:53, mem=1058.6M)
+*** Begin netlist parsing (mem=1073.5M) ***
+Created 480 new cells from 2 timing libraries.
+Reading netlist ...
+Backslashed names will retain backslash and a trailing blank character.
+Reading verilog netlist 'netlist.v'
+
+*** Memory Usage v#1 (Current mem = 1073.547M, initial mem = 483.863M) ***
+*** End netlist parsing (cpu=0:00:00.0, real=0:00:00.0, mem=1073.5M) ***
+#% End Load netlist data ... (date=10/24 13:56:53, total cpu=0:00:00.0, real=0:00:00.0, peak res=1072.4M, current mem=1072.4M)
+Top level cell is h_mac.
+Hooked 960 DB cells to tlib cells.
+Starting recursive module instantiation check.
+No recursion found.
+Building hierarchical netlist for Cell h_mac ...
+*** Netlist is unique.
+** info: there are 1055 modules.
+** info: there are 1219 stdCell insts.
+
+*** Memory Usage v#1 (Current mem = 1131.961M, initial mem = 483.863M) ***
+**WARN: (IMPFP-3961):	The techSite 'CornerSite' has no related standard cells in the LEF/OA library. The calculations for this site type cannot be made unless standard cell models of this type exist in the LEF/OA library. Ignore this warning if the SITE is not used by the library. Alternatively, remove the SITE definition for the LEF/OA library to avoid this message.
+Type 'man IMPFP-3961' for more detail.
+**WARN: (IMPFP-3961):	The techSite 'IOSite' has no related standard cells in the LEF/OA library. The calculations for this site type cannot be made unless standard cell models of this type exist in the LEF/OA library. Ignore this warning if the SITE is not used by the library. Alternatively, remove the SITE definition for the LEF/OA library to avoid this message.
+Type 'man IMPFP-3961' for more detail.
+Start create_tracks
+Extraction setup Started 
+Initializing multi-corner RC extraction with 1 active RC Corners ...
+Captable file(s) not specified in multi-corner setup. PreRoute extraction will use technology file. For postRoute extraction, default value for effort level would be 'medium' and effort level 'low' would not be allowed.
+Generating auto layer map file.
+Importing multi-corner technology file(s) for preRoute extraction...
+../../../install/FOUNDRY/digital/45nm/dig/qx/qrcTechFile
+Generating auto layer map file.
+Completed (cpu: 0:00:03.4 real: 0:00:03.0)
+Set Shrink Factor to 1.00000
+Summary of Active RC-Corners : 
+ 
+ Analysis View: worst_case
+    RC-Corner Name        : Default_rc_corner
+    RC-Corner Index       : 0
+    RC-Corner Temperature : 25 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PreRoute Res Factor         : 1
+    RC-Corner PreRoute Cap Factor         : 1
+    RC-Corner PostRoute Res Factor        : 1 {1 1 1}
+    RC-Corner PostRoute Cap Factor        : 1 {1 1 1}
+    RC-Corner PostRoute XCap Factor       : 1 {1 1 1}
+    RC-Corner PreRoute Clock Res Factor   : 1	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PreRoute Clock Cap Factor   : 1	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Cap Factor  : 1 {1 1 1} 	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Res Factor  : 1 {1 1 1} 	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PostRoute Clock coupling capacitance Factor : 1 {1 1 1} 
+    RC-Corner Technology file: '../../../install/FOUNDRY/digital/45nm/dig/qx/qrcTechFile'
+ 
+ Analysis View: best_case
+    RC-Corner Name        : Default_rc_corner
+    RC-Corner Index       : 0
+    RC-Corner Temperature : 25 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PreRoute Res Factor         : 1
+    RC-Corner PreRoute Cap Factor         : 1
+    RC-Corner PostRoute Res Factor        : 1 {1 1 1}
+    RC-Corner PostRoute Cap Factor        : 1 {1 1 1}
+    RC-Corner PostRoute XCap Factor       : 1 {1 1 1}
+    RC-Corner PreRoute Clock Res Factor   : 1	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PreRoute Clock Cap Factor   : 1	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Cap Factor  : 1 {1 1 1} 	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Res Factor  : 1 {1 1 1} 	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PostRoute Clock coupling capacitance Factor : 1 {1 1 1} 
+    RC-Corner Technology file: '../../../install/FOUNDRY/digital/45nm/dig/qx/qrcTechFile'
+Updating RC grid for preRoute extraction ...
+Initializing multi-corner resistance tables ...
+Default value for postRoute extraction mode's effortLevel (-effortLevel option of setExtractRCMode) changed to 'medium'.
+*Info: initialize multi-corner CTS.
+Reading timing constraints file 'constraint.sdc' ...
+Current (total cpu=0:01:21, real=0:07:11, peak res=1429.9M, current mem=1429.9M)
+**WARN: (TCLCMD-1461):	Skipped unsupported command: set_units (File constraint.sdc, Line 9).
+
+**WARN: (TCLCMD-1461):	Skipped unsupported command: set_units (File constraint.sdc, Line 10).
+
+h_mac
+INFO (CTE): Reading of timing constraints file constraint.sdc completed, with 2 WARNING
+Ending "Constraint file reading stats" (total cpu=0:00:00.0, real=0:00:00.0, peak res=1437.2M, current mem=1437.2M)
+Current (total cpu=0:01:21, real=0:07:11, peak res=1437.2M, current mem=1437.2M)
+Total number of combinational cells: 318
+Total number of sequential cells: 152
+Total number of tristate cells: 10
+Total number of level shifter cells: 0
+Total number of power gating cells: 0
+Total number of isolation cells: 0
+Total number of power switch cells: 0
+Total number of pulse generator cells: 0
+Total number of always on buffers: 0
+Total number of retention cells: 0
+List of usable buffers: BUFX2 BUFX12 BUFX16 BUFX20 CLKBUFX2 BUFX3 BUFX4 BUFX6 BUFX8 CLKBUFX12 CLKBUFX16 CLKBUFX20 CLKBUFX3 CLKBUFX4 CLKBUFX6 CLKBUFX8
+Total number of usable buffers: 16
+List of unusable buffers:
+Total number of unusable buffers: 0
+List of usable inverters: CLKINVX1 CLKINVX2 CLKINVX12 CLKINVX16 CLKINVX20 CLKINVX4 CLKINVX3 CLKINVX6 CLKINVX8 INVX1 INVX2 INVX12 INVX16 INVX20 INVXL INVX3 INVX4 INVX6 INVX8
+Total number of usable inverters: 19
+List of unusable inverters:
+Total number of unusable inverters: 0
+List of identified usable delay cells: DLY1X1 DLY1X4 DLY2X1 DLY2X4 DLY3X1 DLY3X4 DLY4X1 DLY4X4
+Total number of identified usable delay cells: 8
+List of identified unusable delay cells:
+Total number of identified unusable delay cells: 0
+
+*** Summary of all messages that are not suppressed in this session:
+Severity  ID               Count  Summary                                  
+WARNING   IMPLF-200            1  Pin '%s' in macro '%s' has no ANTENNAGAT...
+WARNING   IMPFP-3961           2  The techSite '%s' has no related standar...
+WARNING   TCLCMD-1461          2  Skipped unsupported command: %s          
+WARNING   TECHLIB-302          2  No function defined for cell '%s'. The c...
+*** Message Summary: 7 warning(s), 0 error(s)
+
+<CMD> zoomBox -1.09350 44.00500 7.52150 28.95050
+<CMD> fit
+<CMD> getIoFlowFlag
+<CMD> setIoFlowFlag 0
+<CMD> floorPlan -coreMarginsBy die -site CoreSite -r 1 0.699984 2.6 2.66 2.5 2.5
+**WARN: (IMPFP-3961):	The techSite 'CornerSite' has no related standard cells in the LEF/OA library. The calculations for this site type cannot be made unless standard cell models of this type exist in the LEF/OA library. Ignore this warning if the SITE is not used by the library. Alternatively, remove the SITE definition for the LEF/OA library to avoid this message.
+Type 'man IMPFP-3961' for more detail.
+**WARN: (IMPFP-3961):	The techSite 'IOSite' has no related standard cells in the LEF/OA library. The calculations for this site type cannot be made unless standard cell models of this type exist in the LEF/OA library. Ignore this warning if the SITE is not used by the library. Alternatively, remove the SITE definition for the LEF/OA library to avoid this message.
+Type 'man IMPFP-3961' for more detail.
+Start create_tracks
+<CMD> uiSetTool select
+<CMD> getIoFlowFlag
+<CMD> fit
+<CMD> set sprCreateIeRingOffset 1.0
+<CMD> set sprCreateIeRingThreshold 1.0
+<CMD> set sprCreateIeRingJogDistance 1.0
+<CMD> set sprCreateIeRingLayers {}
+<CMD> set sprCreateIeRingOffset 1.0
+<CMD> set sprCreateIeRingThreshold 1.0
+<CMD> set sprCreateIeRingJogDistance 1.0
+<CMD> set sprCreateIeRingLayers {}
+<CMD> set sprCreateIeStripeWidth 10.0
+<CMD> set sprCreateIeStripeThreshold 1.0
+<CMD> set sprCreateIeStripeWidth 10.0
+<CMD> set sprCreateIeStripeThreshold 1.0
+<CMD> set sprCreateIeRingOffset 1.0
+<CMD> set sprCreateIeRingThreshold 1.0
+<CMD> set sprCreateIeRingJogDistance 1.0
+<CMD> set sprCreateIeRingLayers {}
+<CMD> set sprCreateIeStripeWidth 10.0
+<CMD> set sprCreateIeStripeThreshold 1.0
+<CMD> setAddRingMode -ring_target default -extend_over_row 0 -ignore_rows 0 -avoid_short 0 -skip_crossing_trunks none -stacked_via_top_layer Metal11 -stacked_via_bottom_layer Metal1 -via_using_exact_crossover_size 1 -orthogonal_only true -skip_via_on_pin {  standardcell } -skip_via_on_wire_shape {  noshape }
+The ring targets are set to core/block ring wires.
+addRing command will consider rows while creating rings.
+addRing command will disallow rings to go over rows.
+addRing command will ignore shorts while creating rings.
+<CMD> addRing -nets {VSS VDD} -type core_rings -follow core -layer {top Metal11 bottom Metal11 left Metal10 right Metal10} -width {top 0.7 bottom 0.7 left 0.7 right 0.7} -spacing {top 0.2 bottom 0.2 left 0.2 right 0.2} -offset {top 0.6 bottom 0.6 left 0.6 right 0.6} -center 1 -threshold 0 -jog_distance 0 -snap_wire_center_to_grid None
+
+
+viaInitial starts at Sat Oct 24 14:01:29 2026
+viaInitial ends at Sat Oct 24 14:01:29 2026
+Loading cell geometries (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 1662.3M)
+**WARN: (IMPPP-193):	The currently specified top spacing 0.200000  might create min enclosed area violation. The required min enclosed area for layer Metal11 is 0.110000. If violation happens, increase the spacing to around 0.381662. The recommended spacing is the square root of min enclosure area.
+**WARN: (IMPPP-193):	The currently specified bottom spacing 0.200000  might create min enclosed area violation. The required min enclosed area for layer Metal11 is 0.110000. If violation happens, increase the spacing to around 0.381662. The recommended spacing is the square root of min enclosure area.
+**WARN: (IMPPP-193):	The currently specified left spacing 0.200000  might create min enclosed area violation. The required min enclosed area for layer Metal10 is 0.110000. If violation happens, increase the spacing to around 0.381662. The recommended spacing is the square root of min enclosure area.
+**WARN: (IMPPP-193):	The currently specified right spacing 0.200000  might create min enclosed area violation. The required min enclosed area for layer Metal10 is 0.110000. If violation happens, increase the spacing to around 0.381662. The recommended spacing is the square root of min enclosure area.
+Ring generation is complete.
+vias are now being generated.
+addRing created 8 wires.
+ViaGen created 8 vias, deleted 0 via to avoid violation.
++--------+----------------+----------------+
+|  Layer |     Created    |     Deleted    |
++--------+----------------+----------------+
+| Metal10|        4       |       NA       |
+|  Via10 |        8       |        0       |
+| Metal11|        4       |       NA       |
++--------+----------------+----------------+
+<CMD> set sprCreateIeRingOffset 1.0
+<CMD> set sprCreateIeRingThreshold 1.0
+<CMD> set sprCreateIeRingJogDistance 1.0
+<CMD> set sprCreateIeRingLayers {}
+<CMD> set sprCreateIeRingOffset 1.0
+<CMD> set sprCreateIeRingThreshold 1.0
+<CMD> set sprCreateIeRingJogDistance 1.0
+<CMD> set sprCreateIeRingLayers {}
+<CMD> set sprCreateIeStripeWidth 10.0
+<CMD> set sprCreateIeStripeThreshold 1.0
+<CMD> set sprCreateIeStripeWidth 10.0
+<CMD> set sprCreateIeStripeThreshold 1.0
+<CMD> set sprCreateIeRingOffset 1.0
+<CMD> set sprCreateIeRingThreshold 1.0
+<CMD> set sprCreateIeRingJogDistance 1.0
+<CMD> set sprCreateIeRingLayers {}
+<CMD> set sprCreateIeStripeWidth 10.0
+<CMD> set sprCreateIeStripeThreshold 1.0
+<CMD> setAddStripeMode -ignore_block_check false -break_at none -route_over_rows_only false -rows_without_stripes_only false -extend_to_closest_target none -stop_at_last_wire_for_area false -partial_set_thru_domain false -ignore_nondefault_domains false -trim_antenna_back_to_shape none -spacing_type edge_to_edge -spacing_from_block 0 -stripe_min_length stripe_width -stacked_via_top_layer Metal11 -stacked_via_bottom_layer Metal1 -via_using_exact_crossover_size false -split_vias false -orthogonal_only true -allow_jog { padcore_ring  block_ring } -skip_via_on_pin {  standardcell } -skip_via_on_wire_shape {  noshape   }
+addStripe will allow jog to connect padcore ring and block ring.
+
+Stripes will stop at the boundary of the specified area.
+When breaking rings, the power planner will consider the existence of blocks.
+Stripes will not extend to closest target.
+The power planner will set stripe antenna targets to none (no trimming allowed).
+Stripes will not be created over regions without power planning wires.
+The entire stripe set will break at the domain if one of the nets is not in the domain.
+addStripe will break automatically at non-default domains when generating global stripes over the core area or default domain.
+Offset for stripe breaking is set to 0.
+<CMD> addStripe -nets {VSS VDD} -layer Metal10 -direction vertical -width 0.22 -spacing 0.2 -set_to_set_distance 5 -start_from left -switch_layer_over_obs false -max_same_layer_jog_length 2 -padcore_ring_top_layer_limit Metal11 -padcore_ring_bottom_layer_limit Metal1 -block_ring_top_layer_limit Metal11 -block_ring_bottom_layer_limit Metal1 -use_wire_group 0 -snap_wire_center_to_grid None
+
+Initialize fgc environment(mem: 1673.0M) ...  fail and won't use fgc to check drc(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 1673.0M)
+Loading cell geometries (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 1673.0M)
+Loading wires (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 1673.0M)
+Loading via instances (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 1673.0M)
+**WARN: (IMPPP-193):	The currently specified  spacing 0.200000 in -spacing option might create min enclosed area violation. The required min enclosed area for layer Metal10 is 0.110000. If violation happens, increase the spacing to around 0.381662. The recommended spacing is the square root of min enclosure area.
+Starting stripe generation ...
+Non-Default Mode Option Settings :
+  NONE
+Completing 10% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 1673.0M)
+Completing 20% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 1673.0M)
+Completing 30% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 1673.0M)
+Completing 40% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 1673.0M)
+Completing 50% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 1673.0M)
+Completing 60% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 1673.0M)
+Completing 70% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 1673.0M)
+Completing 80% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 1673.0M)
+Completing 90% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 1673.0M)
+Completing 100% stripe generation(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 1673.0M)
+Stripe generation is complete.
+vias are now being generated.
+addStripe created 28 wires.
+ViaGen created 56 vias, deleted 0 via to avoid violation.
++--------+----------------+----------------+
+|  Layer |     Created    |     Deleted    |
++--------+----------------+----------------+
+| Metal10|       28       |       NA       |
+|  Via10 |       56       |        0       |
++--------+----------------+----------------+
+<CMD> zoomBox 34.04600 43.85100 65.71150 13.68850
+<CMD> zoomBox 44.74400 31.47100 67.60750 20.12900
+<CMD> fit
+<CMD> zoomBox -0.81400 68.46950 4.72950 -5.57350
+<CMD> zoomBox 0.77150 33.07300 2.96750 27.10050
+<CMD> fit
+<CMD> saveFPlan h_mac.fp
+<CMD> setSrouteMode -viaConnectToShape { noshape }
+<CMD> sroute -connect { blockPin padPin padRing corePin floatingStripe } -layerChangeRange { Metal1(1) Metal11(11) } -blockPinTarget { nearestTarget } -padPinPortConnect { allPort oneGeom } -padPinTarget { nearestTarget } -corePinTarget { firstAfterRowEnd } -floatingStripeTarget { blockring padring ring stripe ringpin blockpin followpin } -allowJogging 1 -crossoverViaLayerRange { Metal1(1) Metal11(11) } -nets { VSS VDD } -allowLayerChange 1 -blockPin useLef -targetViaLayerRange { Metal1(1) Metal11(11) }
+*** Begin SPECIAL ROUTE on Sat Oct 24 14:05:10 2026 ***
+SPECIAL ROUTE ran on directory: /home/vlsi11/nithin_project2/EXACT_MAC_PROJECT
+SPECIAL ROUTE ran on machine: cad11 (Linux 4.18.0-425.3.1.el8.x86_64 x86_64 3.20Ghz)
+
+Begin option processing ...
+srouteConnectPowerBump set to false
+routeSelectNet set to "VSS VDD"
+routeSpecial set to true
+srouteBlockPin set to "useLef"
+srouteBottomLayerLimit set to 1
+srouteBottomTargetLayerLimit set to 1
+srouteConnectConverterPin set to false
+srouteCrossoverViaBottomLayer set to 1
+srouteCrossoverViaTopLayer set to 11
+srouteFloatingStripeTarget set to "blockring padring ring stripe ringpin blockpin followpin"
+srouteFollowCorePinEnd set to 3
+srouteJogControl set to "preferWithChanges differentLayer"
+srouteNoViaOnWireShape set to "padring ring stripe blockring blockpin coverpin blockwire corewire followpin iowire"
+sroutePadPinAllPorts set to true
+sroutePreserveExistingRoutes set to true
+srouteRoutePowerBarPortOnBothDir set to true
+srouteStopBlockPin set to "nearestTarget"
+srouteTopLayerLimit set to 11
+srouteTopTargetLayerLimit set to 11
+End option processing: cpu: 0:00:00, real: 0:00:00, peak: 3176.00 megs.
+
+Reading DB technology information...
+Finished reading DB technology information.
+Reading floorplan and netlist information...
+Finished reading floorplan and netlist information.
+**WARN: (IMPSR-4302):	Cap-table/qrcTechFile is found in the design, so the same information from the technology file will be ignored.
+Read in 24 layers, 11 routing layers, 1 overlap layer
+Read in 2 nondefault rules, 0 used
+Read in 574 macros, 19 used
+Read in 19 components
+  19 core components: 19 unplaced, 0 placed, 0 fixed
+Read in 192 logical pins
+Read in 192 nets
+Read in 2 special nets, 2 routed
+2 nets selected.
+
+Begin power routing ...
+**WARN: (IMPSR-1253):	Unable to find any standard cell pin connected to the VDD net.
+ Run the globalNetConnect command or change the CPF file to ensure that the netlist reflects the correct power ground connections. The standard cell pins must be defined as 'USE POWER' or 'USE GROUND' for the connection.
+**WARN: (IMPSR-1254):	Unable to connect the specified objects, since block pins of the VDD net were not found in the design. Check netlist or change the parameter value to include block pins in the design.
+**WARN: (IMPSR-1256):	Unable to find any CORE class pad pin of the VDD net due to unavailability of the pin or check netlist in the routing area or layer. Change routing area or layer to include the expected pin or check netlist. Alternatively, change port class in the technology file.
+Type 'man IMPSR-1256' for more detail.
+Cannot find any AREAIO class pad pin of net VDD. Check net list, or change port class in the technology file, or change option to include pin in given range.
+**WARN: (IMPSR-1253):	Unable to find any standard cell pin connected to the VSS net.
+ Run the globalNetConnect command or change the CPF file to ensure that the netlist reflects the correct power ground connections. The standard cell pins must be defined as 'USE POWER' or 'USE GROUND' for the connection.
+**WARN: (IMPSR-1254):	Unable to connect the specified objects, since block pins of the VSS net were not found in the design. Check netlist or change the parameter value to include block pins in the design.
+**WARN: (IMPSR-1256):	Unable to find any CORE class pad pin of the VSS net due to unavailability of the pin or check netlist in the routing area or layer. Change routing area or layer to include the expected pin or check netlist. Alternatively, change port class in the technology file.
+Type 'man IMPSR-1256' for more detail.
+Cannot find any AREAIO class pad pin of net VSS. Check net list, or change port class in the technology file, or change option to include pin in given range.
+**WARN: (IMPSR-468):	Cannot find any standard cell pin connected to net VDD.
+Use setSrouteMode -corePinReferenceMacro <standard cell> to specify a reference macro for followpin connection, or run globalNetConnect command or change CPF file to make sure that the netlist reflects the correct power ground connections. The standard cell pins must be defined as "USE POWER" or "USE GROUND".
+**WARN: (IMPSR-468):	Cannot find any standard cell pin connected to net VDD.
+Use setSrouteMode -corePinReferenceMacro <standard cell> to specify a reference macro for followpin connection, or run globalNetConnect command or change CPF file to make sure that the netlist reflects the correct power ground connections. The standard cell pins must be defined as "USE POWER" or "USE GROUND".
+**WARN: (IMPSR-468):	Cannot find any standard cell pin connected to net VSS.
+Use setSrouteMode -corePinReferenceMacro <standard cell> to specify a reference macro for followpin connection, or run globalNetConnect command or change CPF file to make sure that the netlist reflects the correct power ground connections. The standard cell pins must be defined as "USE POWER" or "USE GROUND".
+**WARN: (IMPSR-468):	Cannot find any standard cell pin connected to net VSS.
+Use setSrouteMode -corePinReferenceMacro <standard cell> to specify a reference macro for followpin connection, or run globalNetConnect command or change CPF file to make sure that the netlist reflects the correct power ground connections. The standard cell pins must be defined as "USE POWER" or "USE GROUND".
+**WARN: (IMPSR-468):	Cannot find any standard cell pin connected to net VDD.
+Use setSrouteMode -corePinReferenceMacro <standard cell> to specify a reference macro for followpin connection, or run globalNetConnect command or change CPF file to make sure that the netlist reflects the correct power ground connections. The standard cell pins must be defined as "USE POWER" or "USE GROUND".
+**WARN: (IMPSR-468):	Cannot find any standard cell pin connected to net VSS.
+Use setSrouteMode -corePinReferenceMacro <standard cell> to specify a reference macro for followpin connection, or run globalNetConnect command or change CPF file to make sure that the netlist reflects the correct power ground connections. The standard cell pins must be defined as "USE POWER" or "USE GROUND".
+**WARN: (IMPSR-468):	Cannot find any standard cell pin connected to net VDD.
+Use setSrouteMode -corePinReferenceMacro <standard cell> to specify a reference macro for followpin connection, or run globalNetConnect command or change CPF file to make sure that the netlist reflects the correct power ground connections. The standard cell pins must be defined as "USE POWER" or "USE GROUND".
+CPU time for VDD FollowPin 0 seconds
+**WARN: (IMPSR-468):	Cannot find any standard cell pin connected to net VSS.
+Use setSrouteMode -corePinReferenceMacro <standard cell> to specify a reference macro for followpin connection, or run globalNetConnect command or change CPF file to make sure that the netlist reflects the correct power ground connections. The standard cell pins must be defined as "USE POWER" or "USE GROUND".
+CPU time for VSS FollowPin 0 seconds
+  Number of IO ports routed: 0
+  Number of Block ports routed: 0
+  Number of Stripe ports routed: 0
+  Number of Core ports routed: 80
+  Number of Pad ports routed: 0
+  Number of Power Bump ports routed: 0
+  Number of Followpin connections: 40
+End power routing: cpu: 0:00:00, real: 0:00:00, peak: 3186.00 megs.
+
+
+
+ Begin updating DB with routing results ...
+ Updating DB with 0 via definition ...Extracting standard cell pins and blockage ...... 
+Pin and blockage extraction finished
+
+sroute created 120 wires.
+ViaGen created 720 vias, deleted 0 via to avoid violation.
++--------+----------------+----------------+
+|  Layer |     Created    |     Deleted    |
++--------+----------------+----------------+
+| Metal1 |       120      |       NA       |
+|  Via1  |       80       |        0       |
+|  Via2  |       80       |        0       |
+|  Via3  |       80       |        0       |
+|  Via4  |       80       |        0       |
+|  Via5  |       80       |        0       |
+|  Via6  |       80       |        0       |
+|  Via7  |       80       |        0       |
+|  Via8  |       80       |        0       |
+|  Via9  |       80       |        0       |
++--------+----------------+----------------+
+<CMD> setPlaceMode -fp false
+<CMD> place_design
+*** placeDesign #1 [begin] : totSession cpu/real = 0:02:22.8/0:16:00.5 (0.1), mem = 1686.7M
+Extracting standard cell pins and blockage ...... 
+Pin and blockage extraction finished
+*** Starting placeDesign default flow ***
+*** Start deleteBufferTree ***
+Info: Detect buffers to remove automatically.
+Analyzing netlist ...
+Updating netlist
+
+*summary: 0 instances (buffers/inverters) removed
+*** Finish deleteBufferTree (0:00:00.2) ***
+**INFO: Enable pre-place timing setting for timing analysis
+Set Using Default Delay Limit as 101.
+**WARN: (IMPDC-1629):	The default delay limit was set to 101. This is less than the default of 1000 and may result in inaccurate delay calculation for nets with a fanout higher than the setting.  If needed, the default delay limit may be adjusted by running the command 'set delaycal_use_default_delay_limit'.
+Set Default Net Delay as 0 ps.
+Set Default Net Load as 0 pF. 
+Set Default Input Pin Transition as 1 ps.
+**INFO: Analyzing IO path groups for slack adjustment
+**INFO: Disable pre-place timing setting for timing analysis
+Set Using Default Delay Limit as 1000.
+Set Default Net Delay as 1000 ps.
+Set Default Input Pin Transition as 0.1 ps.
+Set Default Net Load as 0.5 pF. 
+**INFO: Pre-place timing setting for timing analysis already disabled
+Deleted 0 physical inst  (cell - / prefix -).
+INFO: #ExclusiveGroups=0
+INFO: There are no Exclusive Groups.
+*** Starting "NanoPlace(TM) placement v#6 (mem=1768.8M)" ...
+*** Build Buffered Sizing Timing Model
+(cpu=0:00:00.9 mem=1778.8M) ***
+*** Build Virtual Sizing Timing Model
+(cpu=0:00:01.0 mem=1785.8M) ***
+No user-set net weight.
+Net fanout histogram:
+2		: 1143 (66.2%) nets
+3		: 311 (18.0%) nets
+4     -	14	: 272 (15.8%) nets
+15    -	39	: 0 (0.0%) nets
+40    -	79	: 0 (0.0%) nets
+80    -	159	: 0 (0.0%) nets
+160   -	319	: 0 (0.0%) nets
+320   -	639	: 0 (0.0%) nets
+640   -	1279	: 0 (0.0%) nets
+1280  -	2559	: 0 (0.0%) nets
+2560  -	5119	: 0 (0.0%) nets
+5120+		: 0 (0.0%) nets
+Options: timingDriven clkGateAware ignoreScan pinGuide congEffort=auto gpeffort=medium 
+Scan chains were not defined.
+#std cell=1219 (0 fixed + 1219 movable) #buf cell=0 #inv cell=172 #block=0 (0 floating + 0 preplaced)
+#ioInst=0 #net=1726 #term=5263 #term/net=3.05, #fixedIo=0, #floatIo=0, #fixedPin=0, #floatPin=192
+stdCell: 1219 single + 0 double + 0 multi
+Total standard cell length = 1.8812 (mm), area = 0.0032 (mm^2)
+Estimated cell power/ground rail width = 0.160 um
+Average module density = 0.699.
+Density for the design = 0.699.
+       = stdcell_area 9406 sites (3217 um^2) / alloc_area 13455 sites (4602 um^2).
+Pin Density = 0.3912.
+            = total # of pins 5263 / total area 13455.
+=== lastAutoLevel = 7 
+Clock gating cells determined by native netlist tracing.
+Iteration  1: Total net bbox = 2.154e-12 (0.00e+00 2.15e-12)
+              Est.  stn bbox = 2.341e-12 (0.00e+00 2.34e-12)
+              cpu = 0:00:00.0 real = 0:00:00.0 mem = 1830.9M
+Iteration  2: Total net bbox = 2.154e-12 (0.00e+00 2.15e-12)
+              Est.  stn bbox = 2.341e-12 (0.00e+00 2.34e-12)
+              cpu = 0:00:00.0 real = 0:00:00.0 mem = 1830.9M
+Iteration  3: Total net bbox = 1.392e+01 (5.74e+00 8.18e+00)
+              Est.  stn bbox = 1.483e+01 (6.14e+00 8.69e+00)
+              cpu = 0:00:00.0 real = 0:00:00.0 mem = 1834.1M
+Active setup views:
+    worst_case
+Iteration  4: Total net bbox = 1.450e+04 (7.33e+03 7.17e+03)
+              Est.  stn bbox = 1.532e+04 (7.76e+03 7.55e+03)
+              cpu = 0:00:00.2 real = 0:00:00.0 mem = 1834.1M
+Iteration  5: Total net bbox = 1.670e+04 (8.52e+03 8.19e+03)
+              Est.  stn bbox = 1.731e+04 (8.83e+03 8.48e+03)
+              cpu = 0:00:00.3 real = 0:00:00.0 mem = 1834.1M
+Iteration  6: Total net bbox = 1.761e+04 (8.73e+03 8.88e+03)
+              Est.  stn bbox = 1.845e+04 (9.09e+03 9.36e+03)
+              cpu = 0:00:00.3 real = 0:00:00.0 mem = 1835.9M
+Iteration  7: Total net bbox = 3.078e+04 (1.50e+04 1.58e+04)
+              Est.  stn bbox = 3.331e+04 (1.62e+04 1.71e+04)
+              cpu = 0:00:00.0 real = 0:00:00.0 mem = 1835.9M
+Iteration  8: Total net bbox = 3.078e+04 (1.50e+04 1.58e+04)
+              Est.  stn bbox = 3.331e+04 (1.62e+04 1.71e+04)
+              cpu = 0:00:00.5 real = 0:00:01.0 mem = 1835.9M
+Iteration  9: Total net bbox = 1.777e+04 (8.67e+03 9.11e+03)
+              Est.  stn bbox = 1.864e+04 (9.05e+03 9.59e+03)
+              cpu = 0:00:00.2 real = 0:00:00.0 mem = 1835.9M
+Iteration 10: Total net bbox = 3.115e+04 (1.50e+04 1.62e+04)
+              Est.  stn bbox = 3.373e+04 (1.63e+04 1.75e+04)
+              cpu = 0:00:00.9 real = 0:00:01.0 mem = 1835.9M
+Iteration 11: Total net bbox = 3.115e+04 (1.50e+04 1.62e+04)
+              Est.  stn bbox = 3.373e+04 (1.63e+04 1.75e+04)
+              cpu = 0:00:00.0 real = 0:00:00.0 mem = 1835.9M
+*** cost = 3.115e+04 (1.50e+04 1.62e+04) (cpu for global=0:00:02.3) real=0:00:03.0***
+Info: 0 clock gating cells identified, 0 (on average) moved 0/3
+Solver runtime cpu: 0:00:01.8 real: 0:00:01.7
+Core Placement runtime cpu: 0:00:01.8 real: 0:00:02.0
+**WARN: (IMPSP-9025):	No scan chain specified/traced.
+Type 'man IMPSP-9025' for more detail.
+*** Starting refinePlace (0:02:27 mem=1835.9M) ***
+Total net bbox length = 3.115e+04 (1.498e+04 1.618e+04) (ext = 1.298e+04)
+Move report: Detail placement moves 1219 insts, mean move: 1.59 um, max move: 8.09 um 
+	Max move on inst (csa_tree_ADD_TC_OP_14_groupi_cdnfadd_013_4__1666): (13.45, 60.80) --> (16.40, 55.67)
+	Runtime: CPU: 0:00:00.1 REAL: 0:00:00.0 MEM: 1864.0MB
+Summary Report:
+Instances move: 1219 (out of 1219 movable)
+Instances flipped: 0
+Mean displacement: 1.59 um
+Max displacement: 8.09 um (Instance: csa_tree_ADD_TC_OP_14_groupi_cdnfadd_013_4__1666) (13.445, 60.8) -> (16.4, 55.67)
+	Length: 15 sites, height: 1 rows, site name: CoreSite, cell type: ADDFX1
+Total net bbox length = 3.162e+04 (1.518e+04 1.644e+04) (ext = 1.274e+04)
+Runtime: CPU: 0:00:00.1 REAL: 0:00:00.0 MEM: 1864.0MB
+*** Finished refinePlace (0:02:27 mem=1864.0M) ***
+*** End of Placement (cpu=0:00:03.7, real=0:00:05.0, mem=1860.0M) ***
+default core: bins with density > 0.750 = 25.00 % ( 5 / 20 )
+Density distribution unevenness ratio = 5.215%
+*** Free Virtual Timing Model ...(mem=1860.0M)
+**INFO: Enable pre-place timing setting for timing analysis
+Set Using Default Delay Limit as 101.
+**WARN: (IMPDC-1629):	The default delay limit was set to 101. This is less than the default of 1000 and may result in inaccurate delay calculation for nets with a fanout higher than the setting.  If needed, the default delay limit may be adjusted by running the command 'set delaycal_use_default_delay_limit'.
+Set Default Net Delay as 0 ps.
+Set Default Net Load as 0 pF. 
+**INFO: Analyzing IO path groups for slack adjustment
+**INFO: Disable pre-place timing setting for timing analysis
+Set Using Default Delay Limit as 1000.
+Set Default Net Delay as 1000 ps.
+Set Default Net Load as 0.5 pF. 
+Info: Disable timing driven in postCTS congRepair.
+
+Starting congRepair ...
+[NR-eGR] Track table information for default rule: 
+[NR-eGR] Metal1 has single uniform track structure
+[NR-eGR] Metal2 has single uniform track structure
+[NR-eGR] Metal3 has single uniform track structure
+[NR-eGR] Metal4 has single uniform track structure
+[NR-eGR] Metal5 has single uniform track structure
+[NR-eGR] Metal6 has single uniform track structure
+[NR-eGR] Metal7 has single uniform track structure
+[NR-eGR] Metal8 has single uniform track structure
+[NR-eGR] Metal9 has single uniform track structure
+[NR-eGR] Metal10 has single uniform track structure
+[NR-eGR] Metal11 has single uniform track structure
+[NR-eGR] Read 1524 PG shapes
+[NR-eGR] Read 0 clock shapes
+[NR-eGR] Read 0 other shapes
+[NR-eGR] #Routing Blockages  : 0
+[NR-eGR] #Instance Blockages : 0
+[NR-eGR] #PG Blockages       : 1524
+[NR-eGR] #Halo Blockages     : 0
+[NR-eGR] #Boundary Blockages : 0
+[NR-eGR] #Clock Blockages    : 0
+[NR-eGR] #Other Blockages    : 0
+[NR-eGR] Num Prerouted Nets = 0  Num Prerouted Wires = 0
+[NR-eGR] Read 1679 nets ( ignored 0 )
+[NR-eGR] ============ Routing rule table ============
+[NR-eGR] Rule id: 0  Nets: 1679
+[NR-eGR] ========================================
+[NR-eGR] 
+[NR-eGR] Layer group 1: route 1679 net(s) in layer range [2, 11]
+[NR-eGR] Early Global Route overflow of layer group 1: 0.00% H + 0.00% V. EstWL: 1.958121e+04um
+[NR-eGR] Congestion Analysis By layer: (blocked Gcells are excluded) 
+[NR-eGR]                        OverCon            
+[NR-eGR]                         #Gcell     %Gcell
+[NR-eGR]        Layer             (1-2)    OverCon
+[NR-eGR] ----------------------------------------------
+[NR-eGR]  Metal1 ( 1)         0( 0.00%)   ( 0.00%) 
+[NR-eGR]  Metal2 ( 2)         1( 0.06%)   ( 0.06%) 
+[NR-eGR]  Metal3 ( 3)         0( 0.00%)   ( 0.00%) 
+[NR-eGR]  Metal4 ( 4)         0( 0.00%)   ( 0.00%) 
+[NR-eGR]  Metal5 ( 5)         0( 0.00%)   ( 0.00%) 
+[NR-eGR]  Metal6 ( 6)         0( 0.00%)   ( 0.00%) 
+[NR-eGR]  Metal7 ( 7)         0( 0.00%)   ( 0.00%) 
+[NR-eGR]  Metal8 ( 8)         0( 0.00%)   ( 0.00%) 
+[NR-eGR]  Metal9 ( 9)         0( 0.00%)   ( 0.00%) 
+[NR-eGR] Metal10 (10)         0( 0.00%)   ( 0.00%) 
+[NR-eGR] Metal11 (11)         0( 0.00%)   ( 0.00%) 
+[NR-eGR] ----------------------------------------------
+[NR-eGR]        Total         1( 0.01%)   ( 0.01%) 
+[NR-eGR] 
+[NR-eGR] Overflow after Early Global Route 0.00% H + 0.00% V
+Early Global Route congestion estimation runtime: 0.03 seconds, mem = 1850.5M
+Local HotSpot Analysis: normalized max congestion hotspot area = 0.00, normalized total congestion hotspot area = 0.00 (area is in unit of 4 std-cell row bins)
+Skipped repairing congestion.
+[NR-eGR]                  Length (um)   Vias 
+[NR-eGR] ------------------------------------
+[NR-eGR]  Metal1   (1H)             0   5024 
+[NR-eGR]  Metal2   (2V)          6823   7066 
+[NR-eGR]  Metal3   (3H)          7848    690 
+[NR-eGR]  Metal4   (4V)          3965    193 
+[NR-eGR]  Metal5   (5H)          2009     10 
+[NR-eGR]  Metal6   (6V)           168      0 
+[NR-eGR]  Metal7   (7H)             0      0 
+[NR-eGR]  Metal8   (8V)             0      0 
+[NR-eGR]  Metal9   (9H)             0      0 
+[NR-eGR]  Metal10  (10V)            0      0 
+[NR-eGR]  Metal11  (11H)            0      0 
+[NR-eGR] ------------------------------------
+[NR-eGR]           Total        20814  12983 
+[NR-eGR] --------------------------------------------------------------------------
+[NR-eGR] Total half perimeter of net bounding box: 31621um
+[NR-eGR] Total length: 20814um, number of vias: 12983
+[NR-eGR] --------------------------------------------------------------------------
+[NR-eGR] Total eGR-routed clock nets wire length: 0um, number of vias: 0
+[NR-eGR] --------------------------------------------------------------------------
+Early Global Route wiring runtime: 0.02 seconds, mem = 1842.5M
+Tdgp not successfully inited but do clear! skip clearing
+End of congRepair (cpu=0:00:00.0, real=0:00:00.0)
+*** Finishing placeDesign default flow ***
+**placeDesign ... cpu = 0: 0: 4, real = 0: 0: 5, mem = 1842.5M **
+Tdgp not successfully inited but do clear! skip clearing
+
+*** Summary of all messages that are not suppressed in this session:
+Severity  ID               Count  Summary                                  
+WARNING   IMPDC-1629           2  The default delay limit was set to %d. T...
+WARNING   IMPSP-9025           1  No scan chain specified/traced.          
+*** Message Summary: 3 warning(s), 0 error(s)
+
+*** placeDesign #1 [finish] : cpu/real = 0:00:04.4/0:00:05.5 (0.8), totSession cpu/real = 0:02:27.2/0:16:05.9 (0.2), mem = 1842.5M
+<CMD> zoomBox 18.44800 49.39500 43.53650 22.61500
+<CMD> fit
+<CMD> setNanoRouteMode -quiet -routeTopRoutingLayer 11
+#WARNING (NRIF-91) Option setNanoRouteMode -routeTopRoutingLayer is obsolete. It will continue to work for the current release. To ensure compatibility with future releases, use option setDesignMode -topRoutingLayer instead.
+<CMD> setNanoRouteMode -quiet -routeBottomRoutingLayer 1
+#WARNING (NRIF-90) Option setNanoRouteMode -routeBottomRoutingLayer is obsolete. It will continue to work for the current release. To ensure compatibility with future releases, use option setDesignMode -bottomRoutingLayer instead.
+<CMD> setNanoRouteMode -quiet -drouteEndIteration 1
+<CMD> setNanoRouteMode -quiet -routeWithTimingDriven false
+<CMD> setNanoRouteMode -quiet -routeWithSiDriven false
+<CMD> routeDesign -globalDetail
+#routeDesign: cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1750.88 (MB), peak = 1774.20 (MB)
+AAE_INFO: Pre Route call back at the beginning of routeDesign
+#**INFO: setDesignMode -flowEffort standard
+#**INFO: setDesignMode -powerEffort none
+#WARNING (NRIG-96) Selected single pass global detail route "-globalDetail". Clock eco and post optimizations will not be run. See "man NRIG-96" for more details.
+**INFO: User settings:
+setNanoRouteMode -drouteEndIteration           1
+setNanoRouteMode -extractThirdPartyCompatible  false
+setNanoRouteMode -routeBottomRoutingLayer      1
+setNanoRouteMode -routeTopRoutingLayer         11
+setNanoRouteMode -routeWithSiDriven            false
+setNanoRouteMode -routeWithTimingDriven        false
+setExtractRCMode -engine                       preRoute
+setDelayCalMode -engine                        aae
+setDelayCalMode -ignoreNetLoad                 false
+
+#**INFO: multi-cut via swapping will not be performed after routing.
+#**INFO: All auto set options tuned by routeDesign will be restored to their original settings on command completion.
+Begin checking placement ... (start mem=1843.5M, init mem=1843.5M)
+*info: Placed = 1219          
+*info: Unplaced = 0           
+Placement Density:69.91%(3217/4602)
+Placement Density (including fixed std cells):69.91%(3217/4602)
+Finished checkPlace (total: cpu=0:00:00.0, real=0:00:00.0; vio checks: cpu=0:00:00.0, real=0:00:00.0; mem=1843.5M)
+
+changeUseClockNetStatus Option :  -noFixedNetWires 
+*** Changed status on (0) nets in Clock.
+*** End changeUseClockNetStatus (cpu=0:00:00.0, real=0:00:00.0, mem=1843.5M) ***
+
+globalDetailRoute
+
+#Start globalDetailRoute on Sat Oct 24 14:07:12 2026
+#
+#WARNING (NRIG-1303) The congestion map does not match the GCELL grid. Clearing the map.
+#Invoke dbWirePreImport deleteTR=1 convert_unrouted=0 selected_only=0 (nr_selected_net=0)
+#num needed restored net=0
+#need_extraction net=0 (total=1728)
+#WARNING (NRDB-2005) SPECIAL_NET VDD has special wires but no definitions for instance pins or top level pins. This will cause routability problems later.
+#WARNING (NRDB-2005) SPECIAL_NET VSS has special wires but no definitions for instance pins or top level pins. This will cause routability problems later.
+#NanoRoute Version 21.15-s110_1 NR220912-2004/21_15-UB
+#Total number of trivial nets (e.g. < 2 pins) = 49 (skipped).
+#Total number of routable nets = 1679.
+#Total number of nets in the design = 1728.
+#1679 routable nets do not have any wires.
+#1679 nets will be global routed.
+#Start routing data preparation on Sat Oct 24 14:07:12 2026
+#
+#Minimum voltage of a net in the design = 0.000.
+#Maximum voltage of a net in the design = 1.100.
+#Voltage range [0.000 - 1.100] has 1726 nets.
+#Voltage range [0.900 - 1.100] has 1 net.
+#Voltage range [0.000 - 0.000] has 1 net.
+#Build and mark too close pins for the same net.
+#Rebuild pin access data for design.
+#Initial pin access analysis.
+#Detail pin access analysis.
+# Metal1       H   Track-Pitch = 0.19000    Line-2-Via Pitch = 0.13000
+# Metal2       V   Track-Pitch = 0.20000    Line-2-Via Pitch = 0.15000
+# Metal3       H   Track-Pitch = 0.19000    Line-2-Via Pitch = 0.15000
+# Metal4       V   Track-Pitch = 0.20000    Line-2-Via Pitch = 0.15000
+# Metal5       H   Track-Pitch = 0.19000    Line-2-Via Pitch = 0.15000
+# Metal6       V   Track-Pitch = 0.20000    Line-2-Via Pitch = 0.15000
+# Metal7       H   Track-Pitch = 0.19000    Line-2-Via Pitch = 0.15000
+# Metal8       V   Track-Pitch = 0.20000    Line-2-Via Pitch = 0.15000
+# Metal9       H   Track-Pitch = 0.19000    Line-2-Via Pitch = 0.15000
+# Metal10      V   Track-Pitch = 0.50000    Line-2-Via Pitch = 0.42000
+# Metal11      H   Track-Pitch = 0.47500    Line-2-Via Pitch = 0.43000
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1759.10 (MB), peak = 1793.04 (MB)
+#Regenerating Ggrids automatically.
+#Auto generating G-grids with size=15 tracks, using layer Metal3's pitch = 0.19000.
+#Using automatically generated G-grids.
+#(check_and_prepare_match_target_file) no match_target_file in constraint. quit
+#Done routing data preparation.
+#cpu time = 00:00:01, elapsed time = 00:00:01, memory = 1763.90 (MB), peak = 1793.04 (MB)
+#
+#Finished routing data preparation on Sat Oct 24 14:07:13 2026
+#
+#Cpu time = 00:00:01
+#Elapsed time = 00:00:01
+#Increased memory = 10.68 (MB)
+#Total memory = 1763.90 (MB)
+#Peak memory = 1793.04 (MB)
+#
+#
+#Start global routing on Sat Oct 24 14:07:13 2026
+#
+#
+#Start global routing initialization on Sat Oct 24 14:07:13 2026
+#
+#Number of eco nets is 0
+#
+#Start global routing data preparation on Sat Oct 24 14:07:13 2026
+#
+#Start routing resource analysis on Sat Oct 24 14:07:13 2026
+#
+#Routing resource analysis is done on Sat Oct 24 14:07:13 2026
+#
+#  Resource Analysis:
+#
+#               Routing  #Avail      #Track     #Total     %Gcell
+#  Layer      Direction   Track     Blocked      Gcell    Blocked
+#  --------------------------------------------------------------
+#  Metal1         H          59         320         650    70.62%
+#  Metal2         V         356          15         650     0.00%
+#  Metal3         H         372           7         650     0.00%
+#  Metal4         V         356          15         650     0.00%
+#  Metal5         H         372           7         650     0.00%
+#  Metal6         V         356          15         650     0.00%
+#  Metal7         H         372           7         650     0.00%
+#  Metal8         V         356          15         650     0.00%
+#  Metal9         H         366          13         650     0.00%
+#  Metal10        V         111          36         650     3.85%
+#  Metal11        H         141          10         650     0.00%
+#  --------------------------------------------------------------
+#  Total                   3219      12.73%        7150     6.77%
+#
+#
+#
+#
+#Global routing data preparation is done on Sat Oct 24 14:07:13 2026
+#
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1763.90 (MB), peak = 1793.04 (MB)
+#
+#
+#Global routing initialization is done on Sat Oct 24 14:07:13 2026
+#
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1763.90 (MB), peak = 1793.04 (MB)
+#
+#start global routing iteration 1...
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1765.46 (MB), peak = 1793.04 (MB)
+#
+#start global routing iteration 2...
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1765.46 (MB), peak = 1793.04 (MB)
+#
+#
+#Total number of trivial nets (e.g. < 2 pins) = 49 (skipped).
+#Total number of routable nets = 1679.
+#Total number of nets in the design = 1728.
+#
+#1679 routable nets have routed wires.
+#
+#Routed nets constraints summary:
+#-----------------------------
+#        Rules   Unconstrained  
+#-----------------------------
+#      Default            1679  
+#-----------------------------
+#        Total            1679  
+#-----------------------------
+#
+#Routing constraints summary of the whole design:
+#-----------------------------
+#        Rules   Unconstrained  
+#-----------------------------
+#      Default            1679  
+#-----------------------------
+#        Total            1679  
+#-----------------------------
+#
+#
+#  Congestion Analysis: (blocked Gcells are excluded)
+#
+#                 OverCon       OverCon       OverCon          
+#                  #Gcell        #Gcell        #Gcell    %Gcell
+#     Layer           (1)           (2)           (3)   OverCon
+#  ------------------------------------------------------------
+#  Metal1        0(0.00%)      0(0.00%)      0(0.00%)   (0.00%)
+#  Metal2        1(0.15%)      1(0.15%)      2(0.31%)   (0.62%)
+#  Metal3        0(0.00%)      0(0.00%)      0(0.00%)   (0.00%)
+#  Metal4        0(0.00%)      0(0.00%)      0(0.00%)   (0.00%)
+#  Metal5        0(0.00%)      0(0.00%)      0(0.00%)   (0.00%)
+#  Metal6        0(0.00%)      0(0.00%)      0(0.00%)   (0.00%)
+#  Metal7        0(0.00%)      0(0.00%)      0(0.00%)   (0.00%)
+#  Metal8        0(0.00%)      0(0.00%)      0(0.00%)   (0.00%)
+#  Metal9        0(0.00%)      0(0.00%)      0(0.00%)   (0.00%)
+#  Metal10       0(0.00%)      0(0.00%)      0(0.00%)   (0.00%)
+#  Metal11       0(0.00%)      0(0.00%)      0(0.00%)   (0.00%)
+#  ------------------------------------------------------------
+#     Total      1(0.01%)      1(0.01%)      2(0.03%)   (0.06%)
+#
+#  The worst congested Gcell overcon (routing demand over resource in number of tracks) = 3
+#  Overflow after GR: 0.00% H + 0.06% V
+#
+#Hotspot report including placement blocked areas
+[hotspot] +----------------+-------------------+-------------------+-------------------------------------+
+[hotspot] |      layer     |    max hotspot    |   total hotspot   |            hotspot bbox             |
+[hotspot] +----------------+-------------------+-------------------+-------------------------------------+
+[hotspot] |   Metal1(H)    |              0.00 |              0.00 |   (none)                            |
+[hotspot] |   Metal2(V)    |              0.00 |              0.00 |   (none)                            |
+[hotspot] |   Metal3(H)    |              0.00 |              0.00 |   (none)                            |
+[hotspot] |   Metal4(V)    |              0.00 |              0.00 |   (none)                            |
+[hotspot] |   Metal5(H)    |              0.00 |              0.00 |   (none)                            |
+[hotspot] |   Metal6(V)    |              0.00 |              0.00 |   (none)                            |
+[hotspot] |   Metal7(H)    |              0.00 |              0.00 |   (none)                            |
+[hotspot] |   Metal8(V)    |              0.00 |              0.00 |   (none)                            |
+[hotspot] |   Metal9(H)    |              0.00 |              0.00 |   (none)                            |
+[hotspot] |  Metal10(V)    |              0.00 |              0.00 |   (none)                            |
+[hotspot] |  Metal11(H)    |              0.00 |              0.00 |   (none)                            |
+[hotspot] +----------------+-------------------+-------------------+-------------------------------------+
+[hotspot] |      worst     |              0.00 |              0.00 |                                     |
+[hotspot] +----------------+-------------------+-------------------+-------------------------------------+
+[hotspot] |   all layers   |              0.00 |              0.00 |                                     |
+[hotspot] +----------------+-------------------+-------------------+-------------------------------------+
+Local HotSpot Analysis (blockage included) (3d): normalized congestion max/total hotspot area = 0.00/0.00 (area is in unit of 4 std-cell row bins)
+#Complete Global Routing.
+#Total wire length = 18543 um.
+#Total half perimeter of net bounding box = 20792 um.
+#Total wire length on LAYER Metal1 = 120 um.
+#Total wire length on LAYER Metal2 = 4570 um.
+#Total wire length on LAYER Metal3 = 6378 um.
+#Total wire length on LAYER Metal4 = 4836 um.
+#Total wire length on LAYER Metal5 = 2536 um.
+#Total wire length on LAYER Metal6 = 103 um.
+#Total wire length on LAYER Metal7 = 0 um.
+#Total wire length on LAYER Metal8 = 0 um.
+#Total wire length on LAYER Metal9 = 0 um.
+#Total wire length on LAYER Metal10 = 0 um.
+#Total wire length on LAYER Metal11 = 0 um.
+#Total number of vias = 9347
+#Up-Via Summary (total 9347):
+#           
+#-----------------------
+# Metal1           4905
+# Metal2           3133
+# Metal3           1029
+# Metal4            270
+# Metal5             10
+#-----------------------
+#                  9347 
+#
+#Max overcon = 3 tracks.
+#Total overcon = 0.06%.
+#Worst layer Gcell overcon rate = 0.00%.
+#
+#Global routing statistics:
+#Cpu time = 00:00:00
+#Elapsed time = 00:00:00
+#Increased memory = 1.70 (MB)
+#Total memory = 1765.61 (MB)
+#Peak memory = 1793.04 (MB)
+#
+#Finished global routing on Sat Oct 24 14:07:14 2026
+#
+#
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1765.61 (MB), peak = 1793.04 (MB)
+#Start Track Assignment.
+#Done with 1871 horizontal wires in 1 hboxes and 1900 vertical wires in 1 hboxes.
+#Done with 442 horizontal wires in 1 hboxes and 437 vertical wires in 1 hboxes.
+#Done with 1 horizontal wires in 1 hboxes and 1 vertical wires in 1 hboxes.
+#
+#Track assignment summary:
+# layer   (wire length)   (overlap)     (long ovlp)	(with obs/pg/clk)  
+#------------------------------------------------------------------------
+# Metal1       123.44 	  0.00%  	  0.00% 	  0.00%
+# Metal2      4509.48 	  0.08%  	  0.00% 	  0.00%
+# Metal3      6181.28 	  0.17%  	  0.00% 	  0.00%
+# Metal4      4792.71 	  0.02%  	  0.00% 	  0.00%
+# Metal5      2532.85 	  0.00%  	  0.00% 	  0.00%
+# Metal6        99.77 	  0.00%  	  0.00% 	  0.00%
+# Metal7         0.00 	  0.00%  	  0.00% 	  0.00%
+# Metal8         0.00 	  0.00%  	  0.00% 	  0.00%
+# Metal9         0.00 	  0.00%  	  0.00% 	  0.00%
+# Metal10        0.00 	  0.00%  	  0.00% 	  0.00%
+# Metal11        0.00 	  0.00%  	  0.00% 	  0.00%
+#------------------------------------------------------------------------
+# All       18239.53  	  0.08% 	  0.00% 	  0.00%
+#Complete Track Assignment.
+#Total wire length = 18038 um.
+#Total half perimeter of net bounding box = 20792 um.
+#Total wire length on LAYER Metal1 = 123 um.
+#Total wire length on LAYER Metal2 = 4427 um.
+#Total wire length on LAYER Metal3 = 6101 um.
+#Total wire length on LAYER Metal4 = 4766 um.
+#Total wire length on LAYER Metal5 = 2522 um.
+#Total wire length on LAYER Metal6 = 99 um.
+#Total wire length on LAYER Metal7 = 0 um.
+#Total wire length on LAYER Metal8 = 0 um.
+#Total wire length on LAYER Metal9 = 0 um.
+#Total wire length on LAYER Metal10 = 0 um.
+#Total wire length on LAYER Metal11 = 0 um.
+#Total number of vias = 9347
+#Up-Via Summary (total 9347):
+#           
+#-----------------------
+# Metal1           4905
+# Metal2           3133
+# Metal3           1029
+# Metal4            270
+# Metal5             10
+#-----------------------
+#                  9347 
+#
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1765.75 (MB), peak = 1793.04 (MB)
+#
+#Routing data preparation, pin analysis, global routing and track assignment statistics:
+#Cpu time = 00:00:02
+#Elapsed time = 00:00:02
+#Increased memory = 12.53 (MB)
+#Total memory = 1765.75 (MB)
+#Peak memory = 1793.04 (MB)
+#
+#Start Detail Routing..
+#start initial detail routing ...
+#   number of violations = 0
+#cpu time = 00:00:04, elapsed time = 00:00:04, memory = 1770.78 (MB), peak = 1812.34 (MB)
+#Complete Detail Routing.
+#Total wire length = 19913 um.
+#Total half perimeter of net bounding box = 20792 um.
+#Total wire length on LAYER Metal1 = 504 um.
+#Total wire length on LAYER Metal2 = 6241 um.
+#Total wire length on LAYER Metal3 = 6653 um.
+#Total wire length on LAYER Metal4 = 4335 um.
+#Total wire length on LAYER Metal5 = 2092 um.
+#Total wire length on LAYER Metal6 = 88 um.
+#Total wire length on LAYER Metal7 = 0 um.
+#Total wire length on LAYER Metal8 = 0 um.
+#Total wire length on LAYER Metal9 = 0 um.
+#Total wire length on LAYER Metal10 = 0 um.
+#Total wire length on LAYER Metal11 = 0 um.
+#Total number of vias = 9899
+#Up-Via Summary (total 9899):
+#           
+#-----------------------
+# Metal1           5126
+# Metal2           3746
+# Metal3            835
+# Metal4            184
+# Metal5              8
+#-----------------------
+#                  9899 
+#
+#Total number of DRC violations = 0
+#Cpu time = 00:00:04
+#Elapsed time = 00:00:04
+#Increased memory = 5.03 (MB)
+#Total memory = 1770.78 (MB)
+#Peak memory = 1812.34 (MB)
+#
+#Start Post Route wire spreading..
+#
+#Start DRC checking..
+#   number of violations = 0
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1770.19 (MB), peak = 1812.34 (MB)
+#CELL_VIEW h_mac,init has no DRC violation.
+#Total number of DRC violations = 0
+#Total number of process antenna violations = 0
+#Total number of net violated process antenna rule = 0
+#
+#Start data preparation for wire spreading...
+#
+#Data preparation is done on Sat Oct 24 14:07:18 2026
+#
+#
+#Start Post Route Wire Spread.
+#Done with 401 horizontal wires in 2 hboxes and 393 vertical wires in 2 hboxes.
+#Complete Post Route Wire Spread.
+#
+#Total wire length = 20210 um.
+#Total half perimeter of net bounding box = 20792 um.
+#Total wire length on LAYER Metal1 = 515 um.
+#Total wire length on LAYER Metal2 = 6294 um.
+#Total wire length on LAYER Metal3 = 6777 um.
+#Total wire length on LAYER Metal4 = 4438 um.
+#Total wire length on LAYER Metal5 = 2099 um.
+#Total wire length on LAYER Metal6 = 88 um.
+#Total wire length on LAYER Metal7 = 0 um.
+#Total wire length on LAYER Metal8 = 0 um.
+#Total wire length on LAYER Metal9 = 0 um.
+#Total wire length on LAYER Metal10 = 0 um.
+#Total wire length on LAYER Metal11 = 0 um.
+#Total number of vias = 9899
+#Up-Via Summary (total 9899):
+#           
+#-----------------------
+# Metal1           5126
+# Metal2           3746
+# Metal3            835
+# Metal4            184
+# Metal5              8
+#-----------------------
+#                  9899 
+#
+#
+#Start DRC checking..
+#   number of violations = 0
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1770.63 (MB), peak = 1812.34 (MB)
+#CELL_VIEW h_mac,init has no DRC violation.
+#Total number of DRC violations = 0
+#Total number of process antenna violations = 0
+#Total number of net violated process antenna rule = 0
+#   number of violations = 0
+#cpu time = 00:00:01, elapsed time = 00:00:01, memory = 1770.63 (MB), peak = 1812.34 (MB)
+#CELL_VIEW h_mac,init has no DRC violation.
+#Total number of DRC violations = 0
+#Total number of process antenna violations = 0
+#Total number of net violated process antenna rule = 0
+#Post Route wire spread is done.
+#Total wire length = 20210 um.
+#Total half perimeter of net bounding box = 20792 um.
+#Total wire length on LAYER Metal1 = 515 um.
+#Total wire length on LAYER Metal2 = 6294 um.
+#Total wire length on LAYER Metal3 = 6777 um.
+#Total wire length on LAYER Metal4 = 4438 um.
+#Total wire length on LAYER Metal5 = 2099 um.
+#Total wire length on LAYER Metal6 = 88 um.
+#Total wire length on LAYER Metal7 = 0 um.
+#Total wire length on LAYER Metal8 = 0 um.
+#Total wire length on LAYER Metal9 = 0 um.
+#Total wire length on LAYER Metal10 = 0 um.
+#Total wire length on LAYER Metal11 = 0 um.
+#Total number of vias = 9899
+#Up-Via Summary (total 9899):
+#           
+#-----------------------
+# Metal1           5126
+# Metal2           3746
+# Metal3            835
+# Metal4            184
+# Metal5              8
+#-----------------------
+#                  9899 
+#
+#detailRoute Statistics:
+#Cpu time = 00:00:05
+#Elapsed time = 00:00:05
+#Increased memory = 4.88 (MB)
+#Total memory = 1770.63 (MB)
+#Peak memory = 1812.34 (MB)
+#	no debugging net set
+#
+#globalDetailRoute statistics:
+#Cpu time = 00:00:07
+#Elapsed time = 00:00:07
+#Increased memory = 24.80 (MB)
+#Total memory = 1775.75 (MB)
+#Peak memory = 1812.34 (MB)
+#Number of warnings = 3
+#Total number of warnings = 6
+#Number of fails = 0
+#Total number of fails = 0
+#Complete globalDetailRoute on Sat Oct 24 14:07:19 2026
+#
+#Default setup view is reset to worst_case.
+#Default setup view is reset to worst_case.
+AAE_INFO: Post Route call back at the end of routeDesign
+#routeDesign: cpu time = 00:00:07, elapsed time = 00:00:07, memory = 1775.70 (MB), peak = 1812.34 (MB)
+*** Message Summary: 0 warning(s), 0 error(s)
+
+Default_rc_corner
+<CMD> reset_parasitics
+Performing RC Extraction ...
+<CMD> extractRC
+Extraction called for design 'h_mac' of instances=1219 and nets=1728 using extraction engine 'preRoute' .
+**WARN: (IMPEXT-3530):	The process node is not set. Use the command setDesignMode -process <process node> prior to extraction for maximum accuracy and optimal automatic threshold setting.
+Type 'man IMPEXT-3530' for more detail.
+PreRoute RC Extraction called for design h_mac.
+RC Extraction called in multi-corner(1) mode.
+RCMode: PreRoute
+      RC Corner Indexes            0   
+Capacitance Scaling Factor   : 1.00000 
+Resistance Scaling Factor    : 1.00000 
+Clock Cap. Scaling Factor    : 1.00000 
+Clock Res. Scaling Factor    : 1.00000 
+Shrink Factor                : 1.00000
+PreRoute extraction is honoring NDR/Shielding/ExtraSpace for clock nets.
+Using Quantus QRC technology file ...
+Updating RC grid for preRoute extraction ...
+Initializing multi-corner resistance tables ...
+PreRoute RC Extraction DONE (CPU Time: 0:00:00.0  Real Time: 0:00:00.0  MEM: 1880.285M)
+<CMD> rcOut -spef h_mac.spef -rc_corner Default_rc_corner
+**ERROR: (IMPEXT-7102):	There  are  net(s)  in  the design with open terms. Air fixing, which involves adding estimated RC elements to connect or complete the broken RC graph, will not be done while writing the SPEF.
+Type 'man IMPEXT-7102' for more detail.
+<CMD> verifyConnectivity -type all -error 1000 -warning 50
+VERIFY_CONNECTIVITY use new engine.
+
+******** Start: VERIFY CONNECTIVITY ********
+Start Time: Sat Oct 24 14:09:06 2026
+
+Design Name: h_mac
+Database Units: 2000
+Design Boundary: (0.0000, 0.0000) (74.2000, 72.0100)
+Error Limit = 1000; Warning Limit = 50
+Check all nets
+**WARN: (IMPVFC-97):	IO pin a0[7] of net a0[7] has not been assigned. Please make sure it is assigned and rerun verifyConnectivity.
+**WARN: (IMPVFC-97):	IO pin a0[6] of net a0[6] has not been assigned. Please make sure it is assigned and rerun verifyConnectivity.
+**WARN: (IMPVFC-97):	IO pin a0[5] of net a0[5] has not been assigned. Please make sure it is assigned and rerun verifyConnectivity.
+**WARN: (IMPVFC-97):	IO pin a0[4] of net a0[4] has not been assigned. Please make sure it is assigned and rerun verifyConnectivity.
+**WARN: (IMPVFC-97):	IO pin a0[3] of net a0[3] has not been assigned. Please make sure it is assigned and rerun verifyConnectivity.
+**WARN: (IMPVFC-97):	IO pin a0[2] of net a0[2] has not been assigned. Please make sure it is assigned and rerun verifyConnectivity.
+**WARN: (IMPVFC-97):	IO pin a0[1] of net a0[1] has not been assigned. Please make sure it is assigned and rerun verifyConnectivity.
+**WARN: (IMPVFC-97):	IO pin a0[0] of net a0[0] has not been assigned. Please make sure it is assigned and rerun verifyConnectivity.
+**WARN: (IMPVFC-97):	IO pin a1[7] of net a1[7] has not been assigned. Please make sure it is assigned and rerun verifyConnectivity.
+**WARN: (IMPVFC-97):	IO pin a1[6] of net a1[6] has not been assigned. Please make sure it is assigned and rerun verifyConnectivity.
+**WARN: (IMPVFC-97):	IO pin a1[5] of net a1[5] has not been assigned. Please make sure it is assigned and rerun verifyConnectivity.
+**WARN: (IMPVFC-97):	IO pin a1[4] of net a1[4] has not been assigned. Please make sure it is assigned and rerun verifyConnectivity.
+**WARN: (IMPVFC-97):	IO pin a1[3] of net a1[3] has not been assigned. Please make sure it is assigned and rerun verifyConnectivity.
+**WARN: (IMPVFC-97):	IO pin a1[2] of net a1[2] has not been assigned. Please make sure it is assigned and rerun verifyConnectivity.
+**WARN: (IMPVFC-97):	IO pin a1[1] of net a1[1] has not been assigned. Please make sure it is assigned and rerun verifyConnectivity.
+**WARN: (IMPVFC-97):	IO pin a1[0] of net a1[0] has not been assigned. Please make sure it is assigned and rerun verifyConnectivity.
+**WARN: (IMPVFC-97):	IO pin a2[7] of net a2[7] has not been assigned. Please make sure it is assigned and rerun verifyConnectivity.
+**WARN: (IMPVFC-97):	IO pin a2[6] of net a2[6] has not been assigned. Please make sure it is assigned and rerun verifyConnectivity.
+**WARN: (IMPVFC-97):	IO pin a2[5] of net a2[5] has not been assigned. Please make sure it is assigned and rerun verifyConnectivity.
+**WARN: (IMPVFC-97):	IO pin a2[4] of net a2[4] has not been assigned. Please make sure it is assigned and rerun verifyConnectivity.
+**WARN: (EMS-27):	Message (IMPVFC-97) has exceeded the current message display limit of 20.
+To increase the message display limit, refer to the product command reference manual.
+
+Begin Summary 
+  Found no problems or warnings.
+End Summary
+
+End Time: Sat Oct 24 14:09:06 2026
+Time Elapsed: 0:00:00.0
+
+******** End: VERIFY CONNECTIVITY ********
+  Verification Complete : 0 Viols.  0 Wrngs.
+  (CPU Time: 0:00:00.0  MEM: 0.000M)
+
+<CMD> streamOut ./h_mac.gds -mapFile ./streamOut.map -libName DesignLib -structureName h_mac -units 2000 -mode ALL
+Parse flat map file...
+**WARN: (IMPOGDS-391):	Line 1: Object Type 'boundary' specified with layer 'Metal1' is not legal. The map file maybe being a DFII/Virtuoso map file. For a list of legal object types refer to the map file syntax in the User Guide.
+Type 'man IMPOGDS-391' for more detail.
+**WARN: (IMPOGDS-391):	Line 4: Object Type 'boundary' specified with layer 'Via1' is not legal. The map file maybe being a DFII/Virtuoso map file. For a list of legal object types refer to the map file syntax in the User Guide.
+Type 'man IMPOGDS-391' for more detail.
+**WARN: (IMPOGDS-391):	Line 6: Object Type 'boundary' specified with layer 'Metal2' is not legal. The map file maybe being a DFII/Virtuoso map file. For a list of legal object types refer to the map file syntax in the User Guide.
+Type 'man IMPOGDS-391' for more detail.
+**WARN: (IMPOGDS-391):	Line 9: Object Type 'boundary' specified with layer 'Via2' is not legal. The map file maybe being a DFII/Virtuoso map file. For a list of legal object types refer to the map file syntax in the User Guide.
+Type 'man IMPOGDS-391' for more detail.
+**WARN: (IMPOGDS-391):	Line 11: Object Type 'boundary' specified with layer 'Metal3' is not legal. The map file maybe being a DFII/Virtuoso map file. For a list of legal object types refer to the map file syntax in the User Guide.
+Type 'man IMPOGDS-391' for more detail.
+**WARN: (IMPOGDS-391):	Line 14: Object Type 'boundary' specified with layer 'Via3' is not legal. The map file maybe being a DFII/Virtuoso map file. For a list of legal object types refer to the map file syntax in the User Guide.
+Type 'man IMPOGDS-391' for more detail.
+**WARN: (IMPOGDS-391):	Line 16: Object Type 'boundary' specified with layer 'Metal4' is not legal. The map file maybe being a DFII/Virtuoso map file. For a list of legal object types refer to the map file syntax in the User Guide.
+Type 'man IMPOGDS-391' for more detail.
+**WARN: (IMPOGDS-391):	Line 19: Object Type 'boundary' specified with layer 'Via4' is not legal. The map file maybe being a DFII/Virtuoso map file. For a list of legal object types refer to the map file syntax in the User Guide.
+Type 'man IMPOGDS-391' for more detail.
+**WARN: (IMPOGDS-391):	Line 21: Object Type 'boundary' specified with layer 'Metal5' is not legal. The map file maybe being a DFII/Virtuoso map file. For a list of legal object types refer to the map file syntax in the User Guide.
+Type 'man IMPOGDS-391' for more detail.
+**WARN: (IMPOGDS-391):	Line 24: Object Type 'boundary' specified with layer 'Via5' is not legal. The map file maybe being a DFII/Virtuoso map file. For a list of legal object types refer to the map file syntax in the User Guide.
+Type 'man IMPOGDS-391' for more detail.
+Writing GDSII file ...
+	****** db unit per micron = 2000 ******
+	****** output gds2 file unit per micron = 2000 ******
+	****** unit scaling factor = 1 ******
+Output for instance
+Output for bump
+Output for physical terminals
+Output for logical terminals
+Output for regular nets
+Output for via structure generation total number 13
+**WARN: (IMPOGDS-1178):	The GDSII cell 'M4_M3_HH' is empty.
+**WARN: (IMPOGDS-1178):	The GDSII cell 'M6_M5_HV' is empty.
+**WARN: (IMPOGDS-1178):	The GDSII cell 'M3_M2_HH' is empty.
+**WARN: (IMPOGDS-1178):	The GDSII cell 'M2_M1_VV' is empty.
+**WARN: (IMPOGDS-1178):	The GDSII cell 'M2_M1_HV' is empty.
+**WARN: (IMPOGDS-1178):	The GDSII cell 'M3_M2_VV' is empty.
+**WARN: (IMPOGDS-1178):	The GDSII cell 'M4_M3_HV' is empty.
+**WARN: (IMPOGDS-1178):	The GDSII cell 'M3_M2_VH' is empty.
+**WARN: (IMPOGDS-1178):	The GDSII cell 'M4_M3_VV' is empty.
+**WARN: (IMPOGDS-1178):	The GDSII cell 'M3_M2_HV' is empty.
+**WARN: (IMPOGDS-1178):	The GDSII cell 'M2_M1_HH' is empty.
+**WARN: (IMPOGDS-1178):	The GDSII cell 'M5_M4_VH' is empty.
+**WARN: (IMPOGDS-1178):	The GDSII cell 'M2_M1_VH' is empty.
+Statistics for GDS generated (version 3)
+----------------------------------------
+Stream Out Layer Mapping Information:
+GDS Layer Number          GDS Layer Name
+----------------------------------------
+    10                              Via5
+    9                             Metal5
+    8                               Via4
+    3                             Metal2
+    4                               Via2
+    2                               Via1
+    1                             Metal1
+    5                             Metal3
+    6                               Via3
+    7                             Metal4
+
+
+Stream Out Information Processed for GDS version 3:
+Units: 2000 DBU
+
+Object                             Count
+----------------------------------------
+Instances                           1219
+
+Ports/Pins                             0
+
+Nets                               15047
+    metal layer Metal1               677
+    metal layer Metal2              7961
+    metal layer Metal3              4582
+    metal layer Metal4              1651
+    metal layer Metal5               176
+
+    Via Instances                   9899
+
+Special Nets                           0
+
+    Via Instances                      0
+
+Metal Fills                            0
+
+    Via Instances                      0
+
+Metal FillOPCs                         0
+
+    Via Instances                      0
+
+Metal FillDRCs                         0
+
+    Via Instances                      0
+
+Text                                   0
+
+
+Blockages                              0
+
+
+Custom Text                            0
+
+
+Custom Box                             0
+
+Trim Metal                             0
+
+**WARN: (IMPOGDS-1176):	There are 13 empty cells. Check innovus.log# for the details.
+  It is probably because your mapping file does not contain corresponding rules.
+  Use default mapping file(without option -mapFile) to output all information of a cell.
+Type 'man IMPOGDS-1176' for more detail.
+######Streamout is finished!
+<CMD> saveNetlist ./h_mac_routed.v
+Writing Netlist "./h_mac_routed.v" ...
+<CMD> setExtractRCMode -engine postRoute -effortLevel medium
+**WARN: (IMPEXT-3493):	The design extraction status has been reset by set_analysis_view/update_rc_corner or setExtractRCMode  command. The parasitic data can be regenerated either by extracting the design using the extractRC command or by loading the SPEF or RCDB file(s). To prevent resetting of the extraction status, avoid changing extraction modes.
+Type 'man IMPEXT-3493' for more detail.
+<CMD> extractRC
+#Invoke dbWirePreImport deleteTR=0 convert_unrouted=0 selected_only=0 (nr_selected_net=0)
+#num needed restored net=0
+#need_extraction net=0 (total=1728)
+#WARNING (NRDB-2005) SPECIAL_NET VDD has special wires but no definitions for instance pins or top level pins. This will cause routability problems later.
+#WARNING (NRDB-2005) SPECIAL_NET VSS has special wires but no definitions for instance pins or top level pins. This will cause routability problems later.
+#Extract in post route mode
+#Finish check_net_pin_list step Enter extract_rc_in_nr_cmd
+#Fast data preparation for tQuantus.
+#Start routing data preparation on Sat Oct 24 14:14:41 2026
+#
+# Metal1       H   Track-Pitch = 0.19000    Line-2-Via Pitch = 0.13000
+# Metal2       V   Track-Pitch = 0.20000    Line-2-Via Pitch = 0.15000
+# Metal3       H   Track-Pitch = 0.19000    Line-2-Via Pitch = 0.15000
+# Metal4       V   Track-Pitch = 0.20000    Line-2-Via Pitch = 0.15000
+# Metal5       H   Track-Pitch = 0.19000    Line-2-Via Pitch = 0.15000
+# Metal6       V   Track-Pitch = 0.20000    Line-2-Via Pitch = 0.15000
+# Metal7       H   Track-Pitch = 0.19000    Line-2-Via Pitch = 0.15000
+# Metal8       V   Track-Pitch = 0.20000    Line-2-Via Pitch = 0.15000
+# Metal9       H   Track-Pitch = 0.19000    Line-2-Via Pitch = 0.15000
+# Metal10      V   Track-Pitch = 0.50000    Line-2-Via Pitch = 0.42000
+# Metal11      H   Track-Pitch = 0.47500    Line-2-Via Pitch = 0.43000
+#Regenerating Ggrids automatically.
+#Auto generating G-grids with size=15 tracks, using layer Metal3's pitch = 0.19000.
+#Using automatically generated G-grids.
+#Done routing data preparation.
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1792.49 (MB), peak = 1812.34 (MB)
+#Start routing data preparation on Sat Oct 24 14:14:41 2026
+#
+#Minimum voltage of a net in the design = 0.000.
+#Maximum voltage of a net in the design = 1.100.
+#Voltage range [0.000 - 1.100] has 1726 nets.
+#Voltage range [0.900 - 1.100] has 1 net.
+#Voltage range [0.000 - 0.000] has 1 net.
+#Build and mark too close pins for the same net.
+#Regenerating Ggrids automatically.
+#Auto generating G-grids with size=15 tracks, using layer Metal3's pitch = 0.19000.
+#Using automatically generated G-grids.
+#(check_and_prepare_match_target_file) no match_target_file in constraint. quit
+#Done routing data preparation.
+#cpu time = 00:00:01, elapsed time = 00:00:01, memory = 1800.60 (MB), peak = 1812.34 (MB)
+#
+#Start tQuantus RC extraction...
+#Start building rc corner(s)...
+#Number of RC Corner = 1
+#Corner Default_rc_corner /home/install/FOUNDRY/digital/45nm/dig/qx/qrcTechFile 25.000000 (real) 
+#Metal1 -> Metal1 (1)
+#Metal2 -> Metal2 (2)
+#Metal3 -> Metal3 (3)
+#Metal4 -> Metal4 (4)
+#Metal5 -> Metal5 (5)
+#Metal6 -> Metal6 (6)
+#Metal7 -> Metal7 (7)
+#Metal8 -> Metal8 (8)
+#Metal9 -> Metal9 (9)
+#Metal10 -> Metal10 (10)
+#Metal11 -> Metal11 (11)
+#SADV-On
+# Corner(s) : 
+#Default_rc_corner [25.00]
+# Corner id: 0
+# Layout Scale: 1.000000
+# Has Metal Fill model: yes
+# Temperature was set
+# Temperature : 25.000000
+# Ref. Temp   : 25.000000
+#SADV-Off
+#
+#layer[2] tech width 160 != ict width 120.0
+#
+#layer[2] tech spc 140 != ict spc 120.0
+#
+#layer[3] tech width 160 != ict width 120.0
+#
+#layer[3] tech spc 140 != ict spc 120.0
+#
+#layer[4] tech width 160 != ict width 120.0
+#
+#layer[4] tech spc 140 != ict spc 120.0
+#
+#layer[5] tech width 160 != ict width 120.0
+#
+#layer[5] tech spc 140 != ict spc 120.0
+#
+#layer[6] tech width 160 != ict width 120.0
+#
+#layer[6] tech spc 140 != ict spc 120.0
+#
+#layer[7] tech width 160 != ict width 120.0
+#
+#layer[7] tech spc 140 != ict spc 120.0
+#
+#layer[8] tech width 160 != ict width 120.0
+#
+#layer[8] tech spc 140 != ict spc 120.0
+#
+#layer[9] tech width 160 != ict width 720.0
+#
+#layer[9] tech spc 140 != ict spc 720.0
+#
+#layer[10] tech width 440 != ict width 720.0
+#
+#layer[10] tech spc 400 != ict spc 720.0
+#
+#layer[11] tech width 440 != ict width 5400.0
+#
+#layer[11] tech spc 400 != ict spc 3600.0
+#total pattern=286 [11, 792]
+#( rc_model.bin ) does not exist.
+#invalid or missing tQuantus model file
+#rc model rebuild is required for this corner(s)
+#1 rcmodel(s) requires rebuild
+#Rebuild RC model file for all corners.
+#Start building rc corner(s)...
+#Number of RC Corner = 1
+#Corner Default_rc_corner /home/install/FOUNDRY/digital/45nm/dig/qx/qrcTechFile 25.000000 (real) 
+#Metal1 -> Metal1 (1)
+#Metal2 -> Metal2 (2)
+#Metal3 -> Metal3 (3)
+#Metal4 -> Metal4 (4)
+#Metal5 -> Metal5 (5)
+#Metal6 -> Metal6 (6)
+#Metal7 -> Metal7 (7)
+#Metal8 -> Metal8 (8)
+#Metal9 -> Metal9 (9)
+#Metal10 -> Metal10 (10)
+#Metal11 -> Metal11 (11)
+#SADV-On
+# Corner(s) : 
+#Default_rc_corner [25.00]
+# Corner id: 0
+# Layout Scale: 1.000000
+# Has Metal Fill model: yes
+# Temperature was set
+# Temperature : 25.000000
+# Ref. Temp   : 25.000000
+#SADV-Off
+#
+#layer[2] tech width 160 != ict width 120.0
+#
+#layer[2] tech spc 140 != ict spc 120.0
+#
+#layer[3] tech width 160 != ict width 120.0
+#
+#layer[3] tech spc 140 != ict spc 120.0
+#
+#layer[4] tech width 160 != ict width 120.0
+#
+#layer[4] tech spc 140 != ict spc 120.0
+#
+#layer[5] tech width 160 != ict width 120.0
+#
+#layer[5] tech spc 140 != ict spc 120.0
+#
+#layer[6] tech width 160 != ict width 120.0
+#
+#layer[6] tech spc 140 != ict spc 120.0
+#
+#layer[7] tech width 160 != ict width 120.0
+#
+#layer[7] tech spc 140 != ict spc 120.0
+#
+#layer[8] tech width 160 != ict width 120.0
+#
+#layer[8] tech spc 140 != ict spc 120.0
+#
+#layer[9] tech width 160 != ict width 720.0
+#
+#layer[9] tech spc 140 != ict spc 720.0
+#
+#layer[10] tech width 440 != ict width 720.0
+#
+#layer[10] tech spc 400 != ict spc 720.0
+#
+#layer[11] tech width 440 != ict width 5400.0
+#
+#layer[11] tech spc 400 != ict spc 3600.0
+#total pattern=286 [11, 792]
+#Generating the tQuantus model file automatically.
+#num_tile=28227 avg_aspect_ratio=2.014712 
+#Vertical num_row 60 per_row= 468 halo= 20000 
+#hor_num_col = 81 final aspect_ratio= 2.130944
+#Build RC corners: cpu time = 00:00:22, elapsed time = 00:00:22, memory = 2078.09 (MB), peak = 2186.96 (MB)
+#Finish check_net_pin_list step Enter extract
+#Start init net ripin tree building
+#Finish init net ripin tree building
+#Cpu time = 00:00:00
+#Elapsed time = 00:00:00
+#Increased memory = 0.00 (MB)
+#Total memory = 2078.09 (MB)
+#Peak memory = 2186.96 (MB)
+#begin processing metal fill model file
+#end processing metal fill model file
+#Length limit = 200 pitches
+#opt mode = 2
+#Finish check_net_pin_list step Fix net pin list
+#Start generate extraction boxes.
+#
+#Extract using 30 x 30 Hboxes
+#2x2 initial hboxes
+#Use area based hbox pruning.
+#0/0 hboxes pruned.
+#Complete generating extraction boxes.
+#Extract 1 hboxes with single thread on machine with  Core_i7 3.20GHz 12288KB Cache 12CPU...
+#Process 0 special clock nets for rc extraction
+#WARNING (NREX-80) Net b0[3] does not have a driver pin. It may have incomplete route.
+#Need to add unplaced ipin PIN:b0[3] of net 0(b0[3]) into rc tree
+#WARNING (NREX-80) Net b4[3] does not have a driver pin. It may have incomplete route.
+#Need to add unplaced ipin PIN:b4[3] of net 2(b4[3]) into rc tree
+#WARNING (NREX-80) Net b5[3] does not have a driver pin. It may have incomplete route.
+#Need to add unplaced ipin PIN:b5[3] of net 3(b5[3]) into rc tree
+#WARNING (NREX-80) Net b0[5] does not have a driver pin. It may have incomplete route.
+#Need to add unplaced ipin PIN:b0[5] of net 5(b0[5]) into rc tree
+#WARNING (NREX-80) Net b6[3] does not have a driver pin. It may have incomplete route.
+#Need to add unplaced ipin PIN:b6[3] of net 10(b6[3]) into rc tree
+#WARNING (NREX-80) Net b7[3] does not have a driver pin. It may have incomplete route.
+#Need to add unplaced ipin PIN:b7[3] of net 11(b7[3]) into rc tree
+#WARNING (NREX-80) Net b1[3] does not have a driver pin. It may have incomplete route.
+#Need to add unplaced ipin PIN:b1[3] of net 12(b1[3]) into rc tree
+#WARNING (NREX-80) Net b3[3] does not have a driver pin. It may have incomplete route.
+#Need to add unplaced ipin PIN:b3[3] of net 13(b3[3]) into rc tree
+#WARNING (NREX-80) Net b2[3] does not have a driver pin. It may have incomplete route.
+#Need to add unplaced ipin PIN:b2[3] of net 14(b2[3]) into rc tree
+#WARNING (NREX-80) Net b7[1] does not have a driver pin. It may have incomplete route.
+#Need to add unplaced ipin PIN:b7[1] of net 16(b7[1]) into rc tree
+#WARNING (NREX-80) Net b2[1] does not have a driver pin. It may have incomplete route.
+#Need to add unplaced ipin PIN:b2[1] of net 17(b2[1]) into rc tree
+#WARNING (NREX-80) Net b1[1] does not have a driver pin. It may have incomplete route.
+#Need to add unplaced ipin PIN:b1[1] of net 18(b1[1]) into rc tree
+#WARNING (NREX-80) Net b0[1] does not have a driver pin. It may have incomplete route.
+#Need to add unplaced ipin PIN:b0[1] of net 19(b0[1]) into rc tree
+#WARNING (NREX-80) Net b5[1] does not have a driver pin. It may have incomplete route.
+#Need to add unplaced ipin PIN:b5[1] of net 20(b5[1]) into rc tree
+#WARNING (NREX-80) Net b6[1] does not have a driver pin. It may have incomplete route.
+#Need to add unplaced ipin PIN:b6[1] of net 21(b6[1]) into rc tree
+#WARNING (NREX-80) Net b4[1] does not have a driver pin. It may have incomplete route.
+#Need to add unplaced ipin PIN:b4[1] of net 22(b4[1]) into rc tree
+#WARNING (NREX-80) Net b3[1] does not have a driver pin. It may have incomplete route.
+#Need to add unplaced ipin PIN:b3[1] of net 23(b3[1]) into rc tree
+#WARNING (NREX-80) Net b4[5] does not have a driver pin. It may have incomplete route.
+#Need to add unplaced ipin PIN:b4[5] of net 35(b4[5]) into rc tree
+#WARNING (NREX-80) Net b2[5] does not have a driver pin. It may have incomplete route.
+#Need to add unplaced ipin PIN:b2[5] of net 38(b2[5]) into rc tree
+#WARNING (NREX-80) Net b5[5] does not have a driver pin. It may have incomplete route.
+#Need to add unplaced ipin PIN:b5[5] of net 42(b5[5]) into rc tree
+#WARNING (EMS-27) Message (NREX-80) has exceeded the current message display limit of 20.
+#To increase the message display limit, refer to the product command reference manual.
+#Need to add unplaced ipin PIN:b3[5] of net 43(b3[5]) into rc tree
+#Need to add unplaced ipin PIN:b6[5] of net 45(b6[5]) into rc tree
+#Need to add unplaced ipin PIN:b1[5] of net 49(b1[5]) into rc tree
+#Need to add unplaced ipin PIN:b7[5] of net 52(b7[5]) into rc tree
+#Need to add unplaced ipin PIN:b0[7] of net 64(b0[7]) into rc tree
+#Need to add unplaced ipin PIN:b5[7] of net 67(b5[7]) into rc tree
+#Need to add unplaced ipin PIN:b6[7] of net 71(b6[7]) into rc tree
+#Need to add unplaced ipin PIN:b3[7] of net 72(b3[7]) into rc tree
+#Need to add unplaced ipin PIN:b4[7] of net 78(b4[7]) into rc tree
+#Need to add unplaced ipin PIN:b1[7] of net 81(b1[7]) into rc tree
+#Need to add unplaced ipin PIN:b2[7] of net 82(b2[7]) into rc tree
+#Need to add unplaced ipin PIN:b7[7] of net 83(b7[7]) into rc tree
+#Need to add unplaced ipin PIN:a7[2] of net 128(a7[2]) into rc tree
+#Need to add unplaced ipin PIN:a4[7] of net 129(a4[7]) into rc tree
+#Need to add unplaced ipin PIN:a7[1] of net 130(a7[1]) into rc tree
+#Need to add unplaced ipin PIN:a1[3] of net 131(a1[3]) into rc tree
+#Need to add unplaced ipin PIN:a4[6] of net 132(a4[6]) into rc tree
+#Need to add unplaced ipin PIN:a3[7] of net 133(a3[7]) into rc tree
+#Need to add unplaced ipin PIN:a0[5] of net 134(a0[5]) into rc tree
+#Need to add unplaced ipin PIN:a6[5] of net 135(a6[5]) into rc tree
+#Need to add unplaced ipin PIN:a3[6] of net 136(a3[6]) into rc tree
+#Need to add unplaced ipin PIN:a3[5] of net 137(a3[5]) into rc tree
+#Need to add unplaced ipin PIN:a6[3] of net 138(a6[3]) into rc tree
+#Need to add unplaced ipin PIN:a6[4] of net 139(a6[4]) into rc tree
+#Need to add unplaced ipin PIN:a0[6] of net 140(a0[6]) into rc tree
+#Need to add unplaced ipin PIN:a6[7] of net 141(a6[7]) into rc tree
+#Need to add unplaced ipin PIN:a4[1] of net 142(a4[1]) into rc tree
+#Need to add unplaced ipin PIN:a5[6] of net 143(a5[6]) into rc tree
+#Need to add unplaced ipin PIN:a2[7] of net 144(a2[7]) into rc tree
+#Need to add unplaced ipin PIN:a4[5] of net 145(a4[5]) into rc tree
+#Need to add unplaced ipin PIN:a1[4] of net 146(a1[4]) into rc tree
+#Need to add unplaced ipin PIN:a5[7] of net 147(a5[7]) into rc tree
+#Need to add unplaced ipin PIN:a6[1] of net 148(a6[1]) into rc tree
+#Need to add unplaced ipin PIN:a7[5] of net 149(a7[5]) into rc tree
+#Need to add unplaced ipin PIN:a1[5] of net 150(a1[5]) into rc tree
+#Need to add unplaced ipin PIN:a0[7] of net 151(a0[7]) into rc tree
+#Need to add unplaced ipin PIN:a4[4] of net 152(a4[4]) into rc tree
+#Need to add unplaced ipin PIN:a5[1] of net 153(a5[1]) into rc tree
+#Need to add unplaced ipin PIN:a6[2] of net 154(a6[2]) into rc tree
+#Need to add unplaced ipin PIN:a1[7] of net 155(a1[7]) into rc tree
+#Need to add unplaced ipin PIN:a0[2] of net 156(a0[2]) into rc tree
+#Need to add unplaced ipin PIN:a1[6] of net 157(a1[6]) into rc tree
+#Need to add unplaced ipin PIN:a6[6] of net 158(a6[6]) into rc tree
+#Need to add unplaced ipin PIN:a1[1] of net 159(a1[1]) into rc tree
+#Need to add unplaced ipin PIN:a7[3] of net 160(a7[3]) into rc tree
+#Need to add unplaced ipin PIN:a5[5] of net 161(a5[5]) into rc tree
+#Need to add unplaced ipin PIN:a5[2] of net 162(a5[2]) into rc tree
+#Need to add unplaced ipin PIN:a4[2] of net 163(a4[2]) into rc tree
+#Need to add unplaced ipin PIN:a2[6] of net 164(a2[6]) into rc tree
+#Need to add unplaced ipin PIN:a5[4] of net 165(a5[4]) into rc tree
+#Need to add unplaced ipin PIN:a0[4] of net 166(a0[4]) into rc tree
+#Need to add unplaced ipin PIN:a0[3] of net 167(a0[3]) into rc tree
+#Need to add unplaced ipin PIN:a0[1] of net 168(a0[1]) into rc tree
+#Need to add unplaced ipin PIN:a3[3] of net 169(a3[3]) into rc tree
+#Need to add unplaced ipin PIN:a1[2] of net 170(a1[2]) into rc tree
+#Need to add unplaced ipin PIN:a3[4] of net 171(a3[4]) into rc tree
+#Need to add unplaced ipin PIN:a7[7] of net 172(a7[7]) into rc tree
+#Need to add unplaced ipin PIN:a5[3] of net 173(a5[3]) into rc tree
+#Need to add unplaced ipin PIN:a3[2] of net 174(a3[2]) into rc tree
+#Need to add unplaced ipin PIN:a2[1] of net 175(a2[1]) into rc tree
+#Need to add unplaced ipin PIN:a4[3] of net 176(a4[3]) into rc tree
+#Need to add unplaced ipin PIN:a7[4] of net 177(a7[4]) into rc tree
+#Need to add unplaced ipin PIN:a2[2] of net 178(a2[2]) into rc tree
+#Need to add unplaced ipin PIN:a3[1] of net 179(a3[1]) into rc tree
+#Need to add unplaced ipin PIN:a2[3] of net 180(a2[3]) into rc tree
+#Need to add unplaced ipin PIN:a7[6] of net 181(a7[6]) into rc tree
+#Need to add unplaced ipin PIN:a2[5] of net 182(a2[5]) into rc tree
+#Need to add unplaced ipin PIN:a2[4] of net 183(a2[4]) into rc tree
+#Need to add unplaced ipin PIN:a5[0] of net 184(a5[0]) into rc tree
+#Need to add unplaced ipin PIN:a3[0] of net 185(a3[0]) into rc tree
+#Need to add unplaced ipin PIN:a6[0] of net 186(a6[0]) into rc tree
+#Need to add unplaced ipin PIN:b5[2] of net 187(b5[2]) into rc tree
+#Need to add unplaced ipin PIN:b6[4] of net 188(b6[4]) into rc tree
+#Need to add unplaced ipin PIN:a1[0] of net 189(a1[0]) into rc tree
+#Need to add unplaced ipin PIN:b3[6] of net 190(b3[6]) into rc tree
+#Need to add unplaced ipin PIN:a4[0] of net 191(a4[0]) into rc tree
+#Need to add unplaced ipin PIN:b1[2] of net 192(b1[2]) into rc tree
+#Need to add unplaced ipin PIN:a7[0] of net 193(a7[0]) into rc tree
+#Need to add unplaced ipin PIN:b2[4] of net 194(b2[4]) into rc tree
+#Need to add unplaced ipin PIN:b1[4] of net 195(b1[4]) into rc tree
+#Need to add unplaced ipin PIN:a2[0] of net 196(a2[0]) into rc tree
+#Need to add unplaced ipin PIN:b0[2] of net 197(b0[2]) into rc tree
+#Need to add unplaced ipin PIN:b3[2] of net 198(b3[2]) into rc tree
+#Need to add unplaced ipin PIN:b7[2] of net 199(b7[2]) into rc tree
+#Need to add unplaced ipin PIN:b2[2] of net 200(b2[2]) into rc tree
+#Need to add unplaced ipin PIN:b0[6] of net 201(b0[6]) into rc tree
+#Need to add unplaced ipin PIN:b3[4] of net 202(b3[4]) into rc tree
+#Need to add unplaced ipin PIN:b2[6] of net 203(b2[6]) into rc tree
+#Need to add unplaced ipin PIN:b7[4] of net 204(b7[4]) into rc tree
+#Need to add unplaced ipin PIN:b4[6] of net 205(b4[6]) into rc tree
+#Need to add unplaced ipin PIN:b7[6] of net 206(b7[6]) into rc tree
+#Need to add unplaced ipin PIN:b5[6] of net 207(b5[6]) into rc tree
+#Need to add unplaced ipin PIN:b1[6] of net 208(b1[6]) into rc tree
+#Need to add unplaced ipin PIN:b5[4] of net 209(b5[4]) into rc tree
+#Need to add unplaced ipin PIN:b4[2] of net 210(b4[2]) into rc tree
+#Need to add unplaced ipin PIN:b6[2] of net 211(b6[2]) into rc tree
+#Need to add unplaced ipin PIN:b4[4] of net 212(b4[4]) into rc tree
+#Need to add unplaced ipin PIN:b6[6] of net 213(b6[6]) into rc tree
+#Need to add unplaced ipin PIN:a0[0] of net 222(a0[0]) into rc tree
+#Need to add unplaced ipin PIN:b0[4] of net 258(b0[4]) into rc tree
+#Need to add unplaced ipin PIN:acc_in[18] of net 426(acc_in[18]) into rc tree
+#Need to add unplaced ipin PIN:acc_in[12] of net 457(acc_in[12]) into rc tree
+#Need to add unplaced ipin PIN:acc_in[26] of net 490(acc_in[26]) into rc tree
+#Need to add unplaced ipin PIN:acc_in[16] of net 506(acc_in[16]) into rc tree
+#Need to add unplaced ipin PIN:acc_in[29] of net 533(acc_in[29]) into rc tree
+#Need to add unplaced ipin PIN:b1[0] of net 537(b1[0]) into rc tree
+#Need to add unplaced ipin PIN:acc_in[21] of net 538(acc_in[21]) into rc tree
+#Need to add unplaced ipin PIN:acc_in[20] of net 540(acc_in[20]) into rc tree
+#Need to add unplaced ipin PIN:acc_in[24] of net 548(acc_in[24]) into rc tree
+#Need to add unplaced ipin PIN:acc_in[25] of net 549(acc_in[25]) into rc tree
+#Need to add unplaced ipin PIN:acc_in[22] of net 552(acc_in[22]) into rc tree
+#Need to add unplaced ipin PIN:acc_in[27] of net 562(acc_in[27]) into rc tree
+#Need to add unplaced ipin PIN:acc_in[23] of net 563(acc_in[23]) into rc tree
+#Need to add unplaced ipin PIN:acc_in[11] of net 566(acc_in[11]) into rc tree
+#Need to add unplaced ipin PIN:b4[0] of net 568(b4[0]) into rc tree
+#Need to add unplaced ipin PIN:acc_in[19] of net 569(acc_in[19]) into rc tree
+#Need to add unplaced ipin PIN:acc_in[28] of net 570(acc_in[28]) into rc tree
+#Need to add unplaced ipin PIN:acc_in[14] of net 572(acc_in[14]) into rc tree
+#Need to add unplaced ipin PIN:b0[0] of net 573(b0[0]) into rc tree
+#Need to add unplaced ipin PIN:b3[0] of net 574(b3[0]) into rc tree
+#Need to add unplaced ipin PIN:b7[0] of net 576(b7[0]) into rc tree
+#Need to add unplaced ipin PIN:b5[0] of net 577(b5[0]) into rc tree
+#Need to add unplaced ipin PIN:b6[0] of net 580(b6[0]) into rc tree
+#Need to add unplaced ipin PIN:b2[0] of net 581(b2[0]) into rc tree
+#Need to add unplaced ipin PIN:acc_in[30] of net 582(acc_in[30]) into rc tree
+#Total 1679 nets were built. 11 nodes added to break long wires. 0 net(s) have incomplete routes.
+#Run Statistics for Extraction:
+#   Cpu time = 00:00:00, elapsed time = 00:00:00 .
+#   Increased memory =    24.83 (MB), total memory =  2102.92 (MB), peak memory =  2186.96 (MB)
+#Register nets and terms for rcdb /tmp/innovus_temp_10637_cad11_vlsi11_ewviaQ/nr10637_zlR7I9.rcdb.d
+#Finish registering nets and terms for rcdb.
+#Simplify RC tree: cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2084.79 (MB), peak = 2186.96 (MB)
+#RC Statistics: 7174 Res, 4014 Ground Cap, 3 XCap (Edge to Edge)
+#RC V/H edge ratio: 0.37, Avg V/H Edge Length: 2899.43 (3520), Avg L-Edge Length: 7780.35 (2256)
+#Nets and terms are pre-registered for rcdb /tmp/innovus_temp_10637_cad11_vlsi11_ewviaQ/nr10637_zlR7I9.rcdb.d.
+#Start writing RC data.
+#Finish writing RC data
+#Finish writing rcdb with 9038 nodes, 7359 edges, and 6 xcaps
+#cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2081.30 (MB), peak = 2186.96 (MB)
+Restoring parasitic data from file '/tmp/innovus_temp_10637_cad11_vlsi11_ewviaQ/nr10637_zlR7I9.rcdb.d' ...
+Reading RCDB with compressed RC data.
+Reading RCDB with compressed RC data.
+Begin read_parasitics... (cpu: 0:00:00.0 real: 0:00:00.0 mem: 2231.770M)
+Following multi-corner parasitics specified:
+	/tmp/innovus_temp_10637_cad11_vlsi11_ewviaQ/nr10637_zlR7I9.rcdb.d (rcdb)
+Reading RCDB with compressed RC data.
+		Cell h_mac has rcdb /tmp/innovus_temp_10637_cad11_vlsi11_ewviaQ/nr10637_zlR7I9.rcdb.d specified
+Cell h_mac, hinst 
+Reading RCDB with compressed RC data.
+Done read_parasitics... (cpu: 0:00:00.3 real: 0:00:00.0 mem: 2231.770M)
+#
+#Restore RCDB.
+#
+#Complete tQuantus RC extraction.
+#Cpu time = 00:00:23
+#Elapsed time = 00:00:24
+#Increased memory = 281.12 (MB)
+#Total memory = 2081.72 (MB)
+#Peak memory = 2186.96 (MB)
+#
+#11 inserted nodes are removed
+#	no debugging net set
+#Start Inst Signature in MT(0)
+#Start Net Signature in MT(55753727)
+#Calculate SNet Signature in MT (80286440)
+#Run time and memory report for RC extraction:
+#RC extraction running on  Core_i7 3.20GHz 12288KB Cache 12CPU.
+#Run Statistics for snet signature:
+#   Cpu time = 00:00:00, elapsed time = 00:00:00 .
+#   Increased memory =     0.00 (MB), total memory =  2074.20 (MB), peak memory =  2186.96 (MB)
+#Run Statistics for Net Final Signature:
+#   Cpu time = 00:00:00, elapsed time = 00:00:00 .
+#   Increased memory =     0.00 (MB), total memory =  2074.20 (MB), peak memory =  2186.96 (MB)
+#Run Statistics for Net launch:
+#   Cpu time = 00:00:00, elapsed time = 00:00:00 .
+#   Increased memory =     0.00 (MB), total memory =  2074.20 (MB), peak memory =  2186.96 (MB)
+#Run Statistics for Net init_dbsNet_slist:
+#   Cpu time = 00:00:00, elapsed time = 00:00:00 .
+#   Increased memory =     0.00 (MB), total memory =  2074.20 (MB), peak memory =  2186.96 (MB)
+#Run Statistics for net signature:
+#   Cpu time = 00:00:00, elapsed time = 00:00:00 .
+#   Increased memory =     0.00 (MB), total memory =  2074.20 (MB), peak memory =  2186.96 (MB)
+#Run Statistics for inst signature:
+#   Cpu time = 00:00:00, elapsed time = 00:00:00 .
+#   Increased memory =    -0.02 (MB), total memory =  2074.20 (MB), peak memory =  2186.96 (MB)
+<CMD> rcOut -spef ./h_mac.spef -rc_corner Default_rc_corner
+Reading RCDB with compressed RC data.
+RC Out has the following PVT Info:
+   RC:Default_rc_corner
+Dumping Spef file.....
+Printing D_NET...
+RC Out from RCDB Completed (CPU Time= 0:00:00.1  MEM= 2223.8M)
+ *** Starting Verify Geometry (MEM: 2223.8) ***
+
+**WARN: (IMPVFG-257):	setVerifyGeometryMode/verifyGeometry command is obsolete and should not be used any more. It still works in this release but will be removed in future release. You should change to use set_verify_drc_mode/verify_drc which is the replacement tool for verifyGeometry.
+  VERIFY GEOMETRY ...... Starting Verification
+  VERIFY GEOMETRY ...... Initializing
+  VERIFY GEOMETRY ...... Deleting Existing Violations
+  VERIFY GEOMETRY ...... Creating Sub-Areas
+                  ...... bin size: 1920
+**WARN: (IMPVFG-47):	This warning message means the PG pin of macro/macros is not connected to relevant PG net in the design. If we query the particular PG pin 'net:NULL' will be displayed in the Innovus GUI.
+
+VG: elapsed time: 0.00
+Begin Summary ...
+  Cells       : 0
+  SameNet     : 0
+  Wiring      : 0
+  Antenna     : 0
+  Short       : 0
+  Overlap     : 0
+End Summary
+
+  Verification Complete : 0 Viols.  0 Wrngs.
+
+**********End: VERIFY GEOMETRY**********
+ *** verify geometry (CPU: 0:00:00.5  MEM: 430.7M)
+
+<CMD> verifyConnectivity -type regular -report exact_outputs/reports/connectivity.rpt
+VERIFY_CONNECTIVITY use new engine.
+
+******** Start: VERIFY CONNECTIVITY ********
+Start Time: Sat Oct 24 14:15:25 2026
+
+Design Name: h_mac
+Database Units: 2000
+Design Boundary: (0.0000, 0.0000) (74.2000, 72.0100)
+Error Limit = 1000; Warning Limit = 50
+Check specified nets
+**WARN: (IMPVFC-97):	IO pin a0[7] of net a0[7] has not been assigned. Please make sure it is assigned and rerun verifyConnectivity.
+**WARN: (IMPVFC-97):	IO pin a0[6] of net a0[6] has not been assigned. Please make sure it is assigned and rerun verifyConnectivity.
+**WARN: (IMPVFC-97):	IO pin a0[5] of net a0[5] has not been assigned. Please make sure it is assigned and rerun verifyConnectivity.
+**WARN: (IMPVFC-97):	IO pin a0[4] of net a0[4] has not been assigned. Please make sure it is assigned and rerun verifyConnectivity.
+**WARN: (IMPVFC-97):	IO pin a0[3] of net a0[3] has not been assigned. Please make sure it is assigned and rerun verifyConnectivity.
+**WARN: (IMPVFC-97):	IO pin a0[2] of net a0[2] has not been assigned. Please make sure it is assigned and rerun verifyConnectivity.
+**WARN: (IMPVFC-97):	IO pin a0[1] of net a0[1] has not been assigned. Please make sure it is assigned and rerun verifyConnectivity.
+**WARN: (IMPVFC-97):	IO pin a0[0] of net a0[0] has not been assigned. Please make sure it is assigned and rerun verifyConnectivity.
+**WARN: (IMPVFC-97):	IO pin a1[7] of net a1[7] has not been assigned. Please make sure it is assigned and rerun verifyConnectivity.
+**WARN: (IMPVFC-97):	IO pin a1[6] of net a1[6] has not been assigned. Please make sure it is assigned and rerun verifyConnectivity.
+**WARN: (IMPVFC-97):	IO pin a1[5] of net a1[5] has not been assigned. Please make sure it is assigned and rerun verifyConnectivity.
+**WARN: (IMPVFC-97):	IO pin a1[4] of net a1[4] has not been assigned. Please make sure it is assigned and rerun verifyConnectivity.
+**WARN: (IMPVFC-97):	IO pin a1[3] of net a1[3] has not been assigned. Please make sure it is assigned and rerun verifyConnectivity.
+**WARN: (IMPVFC-97):	IO pin a1[2] of net a1[2] has not been assigned. Please make sure it is assigned and rerun verifyConnectivity.
+**WARN: (IMPVFC-97):	IO pin a1[1] of net a1[1] has not been assigned. Please make sure it is assigned and rerun verifyConnectivity.
+**WARN: (IMPVFC-97):	IO pin a1[0] of net a1[0] has not been assigned. Please make sure it is assigned and rerun verifyConnectivity.
+**WARN: (IMPVFC-97):	IO pin a2[7] of net a2[7] has not been assigned. Please make sure it is assigned and rerun verifyConnectivity.
+**WARN: (IMPVFC-97):	IO pin a2[6] of net a2[6] has not been assigned. Please make sure it is assigned and rerun verifyConnectivity.
+**WARN: (IMPVFC-97):	IO pin a2[5] of net a2[5] has not been assigned. Please make sure it is assigned and rerun verifyConnectivity.
+**WARN: (IMPVFC-97):	IO pin a2[4] of net a2[4] has not been assigned. Please make sure it is assigned and rerun verifyConnectivity.
+**WARN: (EMS-27):	Message (IMPVFC-97) has exceeded the current message display limit of 20.
+To increase the message display limit, refer to the product command reference manual.
+
+Begin Summary 
+  Found no problems or warnings.
+End Summary
+
+End Time: Sat Oct 24 14:15:26 2026
+Time Elapsed: 0:00:01.0
+
+******** End: VERIFY CONNECTIVITY ********
+  Verification Complete : 0 Viols.  0 Wrngs.
+  (CPU Time: 0:00:00.0  MEM: 0.000M)
+
+<CMD> report_area > exact_outputs/reports/area.rpt
+<CMD> timeDesign -postRoute -outDir exact_outputs/reports/timing
+Switching SI Aware to true by default in postroute mode   
+AAE_INFO: switching -siAware from false to true ...
+AAE_INFO: The setting is changed from false to true in setDelayCalMode -SIAware
+
+**ERROR: (IMPOPT-7027):	The analysis mode needs to be set to 'OCV' in post route stage for post route timing & optimization. To avoid this message & allow post route steps to proceed set 'setAnalysisMode -analysisType onChipVariation'. It is also recommended to set '-cppr both' alongside this to remove clock re-convergence pessimism for both setup and hold modes.
+
+<CMD> report_power -outfile exact_outputs/reports/power.rpt
+env CDS_WORKAREA is set to /home/vlsi11/nithin_project2/EXACT_MAC_PROJECT
+
+Power Net Detected:
+        Voltage	    Name
+             0V	    VSS
+           0.9V	    VDD
+Using Power View: worst_case.
+AAE_INFO: opIsDesignInPostRouteState() is 1
+AAE DB initialization (MEM=2652.43 CPU=0:00:00.0 REAL=0:00:00.0) 
+AAE_INFO: resetNetProps viewIdx 0 
+Starting SI iteration 1 using Infinite Timing Windows
+#################################################################################
+# Design Stage: PostRoute
+# Design Name: h_mac
+# Design Mode: 90nm
+# Analysis Mode: MMMC Non-OCV 
+# Parasitics Mode: SPEF/RCDB 
+# Signoff Settings: SI On 
+#################################################################################
+AAE_INFO: 1 threads acquired from CTE.
+Calculate delays in BcWc mode...
+Start delay calculation (fullDC) (1 T). (MEM=2652.43)
+Reading RCDB with compressed RC data.
+Total number of fetched objects 1726
+AAE_INFO-618: Total number of nets in the design is 1728,  99.9 percent of the nets selected for SI analysis
+End delay calculation. (MEM=2678.11 CPU=0:00:00.2 REAL=0:00:01.0)
+End delay calculation (fullDC). (MEM=2678.11 CPU=0:00:00.2 REAL=0:00:01.0)
+Loading CTE timing window with TwFlowType 0...(CPU = 0:00:00.0, REAL = 0:00:00.0, MEM = 2670.1M)
+Add other clocks and setupCteToAAEClockMapping during iter 1
+Loading CTE timing window is completed (CPU = 0:00:00.0, REAL = 0:00:00.0, MEM = 2670.1M)
+Starting SI iteration 2
+Calculate delays in BcWc mode...
+Start delay calculation (fullDC) (1 T). (MEM=2336.11)
+Total number of fetched objects 1726
+AAE_INFO-618: Total number of nets in the design is 1728,  0.0 percent of the nets selected for SI analysis
+End delay calculation. (MEM=2374.34 CPU=0:00:00.0 REAL=0:00:00.0)
+End delay calculation (fullDC). (MEM=2374.34 CPU=0:00:00.0 REAL=0:00:00.0)
+Set Default Frequency 100MHz.
+
+Begin Power Analysis
+
+             0V	    VSS
+           0.9V	    VDD
+
+Warning:
+  There are 2 power/gnd nets that are not connected
+VSS VDD ...
+Use 'globalNetConnect' to define rail connections.
+[PowermeterNetlistLib::InfoMergingRails]
+** WARN:  (VOLTUS_POWR-2035): There are 2 power/gnd nets that are not connected
+VSS VDD ...
+Use 'globalNetConnect' to define rail connections.
+
+
+
+Begin Processing Timing Library for Power Calculation
+
+Begin Processing Timing Library for Power Calculation
+
+
+
+Begin Processing Power Net/Grid for Power Calculation
+
+Ended Processing Power Net/Grid for Power Calculation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2178.93MB/3900.09MB/2178.93MB)
+
+Begin Processing Timing Window Data for Power Calculation
+
+Ended Processing Timing Window Data for Power Calculation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2178.93MB/3900.09MB/2178.93MB)
+
+Begin Processing User Attributes
+
+Ended Processing User Attributes: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2179.29MB/3900.09MB/2179.29MB)
+
+Begin Processing Signal Activity
+
+
+Starting Levelizing
+2026-Oct-24 14:15:27 (2026-Oct-24 08:45:27 GMT)
+2026-Oct-24 14:15:27 (2026-Oct-24 08:45:27 GMT): 10%
+2026-Oct-24 14:15:27 (2026-Oct-24 08:45:27 GMT): 20%
+2026-Oct-24 14:15:27 (2026-Oct-24 08:45:27 GMT): 30%
+2026-Oct-24 14:15:27 (2026-Oct-24 08:45:27 GMT): 40%
+2026-Oct-24 14:15:27 (2026-Oct-24 08:45:27 GMT): 50%
+2026-Oct-24 14:15:27 (2026-Oct-24 08:45:27 GMT): 60%
+2026-Oct-24 14:15:27 (2026-Oct-24 08:45:27 GMT): 70%
+2026-Oct-24 14:15:27 (2026-Oct-24 08:45:27 GMT): 80%
+2026-Oct-24 14:15:27 (2026-Oct-24 08:45:27 GMT): 90%
+
+Finished Levelizing
+2026-Oct-24 14:15:27 (2026-Oct-24 08:45:27 GMT)
+
+Starting Activity Propagation
+2026-Oct-24 14:15:27 (2026-Oct-24 08:45:27 GMT)
+** INFO:  (VOLTUS_POWR-1356): No default input activity has been set. Defaulting to 0.2.
+Use 'set_default_switching_activity -input_activity' command to change the default activity value.
+
+2026-Oct-24 14:15:27 (2026-Oct-24 08:45:27 GMT): 10%
+2026-Oct-24 14:15:27 (2026-Oct-24 08:45:27 GMT): 20%
+2026-Oct-24 14:15:27 (2026-Oct-24 08:45:27 GMT): 30%
+
+Finished Activity Propagation
+2026-Oct-24 14:15:27 (2026-Oct-24 08:45:27 GMT)
+Ended Processing Signal Activity: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2179.29MB/3900.09MB/2179.29MB)
+
+Begin Power Computation
+
+      ----------------------------------------------------------
+      # of cell(s) missing both power/leakage table: 0
+      # of cell(s) missing power table: 0
+      # of cell(s) missing leakage table: 0
+      ----------------------------------------------------------
+
+
+
+Starting Calculating power
+2026-Oct-24 14:15:27 (2026-Oct-24 08:45:27 GMT)
+ ... Calculating switching power
+  Cannot locate supply power rail for net 'mac_out[31]' of instance
+csa_tree_ADD_TC_OP_14_groupi_g7164__2346
+  Cannot locate supply power rail for net 'mac_out[30]' of instance
+csa_tree_ADD_TC_OP_14_groupi_g7165__1666
+  Cannot locate supply power rail for net 'mac_out[29]' of instance
+csa_tree_ADD_TC_OP_14_groupi_g7166__7410
+  Cannot locate supply power rail for net 'mac_out[28]' of instance
+csa_tree_ADD_TC_OP_14_groupi_g7167__6417
+  Cannot locate supply power rail for net 'mac_out[27]' of instance
+csa_tree_ADD_TC_OP_14_groupi_g7168__5477
+  only first five unconnected nets are listed...
+2026-Oct-24 14:15:27 (2026-Oct-24 08:45:27 GMT): 10%
+2026-Oct-24 14:15:27 (2026-Oct-24 08:45:27 GMT): 20%
+2026-Oct-24 14:15:27 (2026-Oct-24 08:45:27 GMT): 30%
+2026-Oct-24 14:15:27 (2026-Oct-24 08:45:27 GMT): 40%
+2026-Oct-24 14:15:27 (2026-Oct-24 08:45:27 GMT): 50%
+ ... Calculating internal and leakage power
+** WARN:  (VOLTUS_POWR-2047): The following cell(s) power_level (rail net name) cannot be mapped. Check if the connections of the power/ground pin to the external rails have been specified. The power will be distributed to the default rail.
+
+POWER LEVEL         CELL                              INSTANCE
+VDD                 ADDFX1                            csa_tree_ADD_TC_OP_14_groupi_cdnfadd_000_0__2398
+2026-Oct-24 14:15:27 (2026-Oct-24 08:45:27 GMT): 60%
+VDD                 XOR2XL                            csa_tree_ADD_TC_OP_14_groupi_g7164__2346
+VDD                 ADDHX1                            csa_tree_ADD_TC_OP_14_groupi_g7196__5477
+2026-Oct-24 14:15:27 (2026-Oct-24 08:45:27 GMT): 70%
+VDD                 OAI2BB1X1                         csa_tree_ADD_TC_OP_14_groupi_g7199__6260
+VDD                 OR2X1                             csa_tree_ADD_TC_OP_14_groupi_g7202__5526
+VDD                 OAI22XL                           csa_tree_ADD_TC_OP_14_groupi_g7203__6783
+VDD                 OAI21XL                           csa_tree_ADD_TC_OP_14_groupi_g7205__3680
+VDD                 AO22X1                            csa_tree_ADD_TC_OP_14_groupi_g7324__7410
+VDD                 OAI32X1                           csa_tree_ADD_TC_OP_14_groupi_g7419__1617
+VDD                 INVXL                             csa_tree_ADD_TC_OP_14_groupi_g7484
+2026-Oct-24 14:15:27 (2026-Oct-24 08:45:27 GMT): 80%
+2026-Oct-24 14:15:27 (2026-Oct-24 08:45:27 GMT): 90%
+
+Finished Calculating power
+2026-Oct-24 14:15:27 (2026-Oct-24 08:45:27 GMT)
+      # of MSMV cell(s) missing power_level: 0
+Ended Power Computation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2179.90MB/3908.09MB/2179.90MB)
+
+Begin Processing User Attributes
+
+Ended Processing User Attributes: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2179.90MB/3908.09MB/2179.90MB)
+
+Ended Power Analysis: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2179.90MB/3908.09MB/2179.90MB)
+
+Begin Boundary Leakage Calculation
+Ended Boundary Leakage Calculation: (cpu=0:00:00, real=0:00:00,
+mem(process/total/peak)=2179.90MB/3908.09MB/2179.90MB)
+Begin Static Power Report Generation
+*
+
+
+
+Total Power
+-----------------------------------------------------------------------------------------
+Total Internal Power:        0.05173250 	   52.0288%
+Total Switching Power:       0.04763965 	   47.9125%
+Total Leakage Power:         0.00005836 	    0.0587%
+Total Power:                 0.09943051
+-----------------------------------------------------------------------------------------
+** INFO:  (VOLTUS_POWR-3465): There are 0 decaps and 0 fillers in the design
+
+Ended Static Power Report Generation: (cpu=0:00:00, real=0:00:00,
+mem(process/total/peak)=2182.12MB/3908.09MB/2182.12MB)
+
+
+Output file is exact_outputs/reports/power.rpt.
+<CMD> saveDesign exact_outputs/h_mac_final.enc
+The in-memory database contained RC information but was not saved. To save 
+the RC information, use saveDesign's -rc option. Note: Saving RC information can be quite large, 
+so it should only be saved when it is really desired.
+#% Begin save design ... (date=10/24 14:15:30, mem=2185.1M)
+% Begin Save ccopt configuration ... (date=10/24 14:15:30, mem=2185.1M)
+% End Save ccopt configuration ... (date=10/24 14:15:30, total cpu=0:00:00.0, real=0:00:00.0, peak res=2186.7M, current mem=2186.7M)
+% Begin Save netlist data ... (date=10/24 14:15:30, mem=2186.7M)
+Writing Binary DB to exact_outputs/h_mac_final.enc.dat/h_mac.v.bin in single-threaded mode...
+% End Save netlist data ... (date=10/24 14:15:30, total cpu=0:00:00.0, real=0:00:00.0, peak res=2187.0M, current mem=2187.0M)
+Saving symbol-table file ...
+Saving congestion map file exact_outputs/h_mac_final.enc.dat/h_mac.route.congmap.gz ...
+% Begin Save AAE data ... (date=10/24 14:15:30, mem=2187.3M)
+Saving AAE Data ...
+% End Save AAE data ... (date=10/24 14:15:30, total cpu=0:00:00.0, real=0:00:00.0, peak res=2187.3M, current mem=2187.3M)
+Saving preference file exact_outputs/h_mac_final.enc.dat/gui.pref.tcl ...
+Saving mode setting ...
+Saving global file ...
+% Begin Save floorplan data ... (date=10/24 14:15:30, mem=2189.1M)
+Saving floorplan file ...
+% End Save floorplan data ... (date=10/24 14:15:30, total cpu=0:00:00.0, real=0:00:01.0, peak res=2189.1M, current mem=2189.1M)
+Saving Drc markers ...
+... No Drc file written since there is no markers found.
+% Begin Save placement data ... (date=10/24 14:15:31, mem=2189.1M)
+** Saving stdCellPlacement_binary (version# 2) ...
+Save Adaptive View Pruning View Names to Binary file
+% End Save placement data ... (date=10/24 14:15:31, total cpu=0:00:00.0, real=0:00:00.0, peak res=2189.4M, current mem=2189.4M)
+% Begin Save routing data ... (date=10/24 14:15:31, mem=2189.4M)
+Saving route file ...
+*** Completed saveRoute (cpu=0:00:00.0 real=0:00:00.0 mem=2347.9M) ***
+% End Save routing data ... (date=10/24 14:15:31, total cpu=0:00:00.0, real=0:00:00.0, peak res=2189.6M, current mem=2189.6M)
+Saving property file exact_outputs/h_mac_final.enc.dat/h_mac.prop
+*** Completed saveProperty (cpu=0:00:00.0 real=0:00:00.0 mem=2350.9M) ***
+#Saving pin access data to file exact_outputs/h_mac_final.enc.dat/h_mac.apa ...
+#
+Saving preRoute extracted patterns in file 'exact_outputs/h_mac_final.enc.dat/h_mac.techData.gz' ...
+Saving preRoute extraction data in directory 'exact_outputs/h_mac_final.enc.dat/extraction/' ...
+% Begin Save power constraints data ... (date=10/24 14:15:31, mem=2191.8M)
+% End Save power constraints data ... (date=10/24 14:15:31, total cpu=0:00:00.0, real=0:00:00.0, peak res=2191.8M, current mem=2191.8M)
+Default_rc_corner
+Default_rc_corner
+Default_rc_corner
+Generated self-contained design h_mac_final.enc.dat
+#% End save design ... (date=10/24 14:15:31, total cpu=0:00:00.4, real=0:00:01.0, peak res=2194.6M, current mem=2194.6M)
+*** Message Summary: 0 warning(s), 0 error(s)
+
+grep: power|leakage|internal|switching': No such file or directory
+cat: final_outputs/reports/area.rpt: No such file or directory
+cp: cannot stat 'exact_outputs/*': No such file or directory
+cp: cannot stat '/home/vlsi11/rtl/final_outputs/.': No such file or directory
+couldn't read file "printed_path>/.": no such file or directory
+cat: /home/vlsi11/comparison_data/approx/reports/power.rpt: No such file or directory
+<CMD> restoreDesign /home/vlsi11/comparison_data/approx/paper_h_mac_approx_final.enc paper_h_mac_approx
+#% Begin load design ... (date=10/24 14:30:05, mem=2335.5M)
+**ERROR: (IMPSYT-7338):	The specified design session directory '/home/vlsi11/comparison_data/approx/paper_h_mac_approx_final.enc' could not be located as specified. Check your file system, correct the location, and try restoring the design again.
+
+
+ERROR: 
+
+
+    while executing
+"error $catchMsg"
+    (procedure "restoreDesign" line 33)
+
+
+<CMD> report_power -outfile /home/vlsi11/comparison_data/approx/reports/power.rpt
+env CDS_WORKAREA is set to /home/vlsi11/nithin_project2/EXACT_MAC_PROJECT
+Using Power View: worst_case.
+Begin Boundary Leakage Calculation
+Ended Boundary Leakage Calculation: (cpu=0:00:00, real=0:00:00,
+mem(process/total/peak)=2335.52MB/3919.92MB/2338.09MB)
+Begin Static Power Report Generation
+*
+
+
+
+Total Power
+-----------------------------------------------------------------------------------------
+Total Internal Power:        0.05173250 	   52.0288%
+Total Switching Power:       0.04763965 	   47.9125%
+Total Leakage Power:         0.00005836 	    0.0587%
+Total Power:                 0.09943051
+-----------------------------------------------------------------------------------------
+** INFO:  (VOLTUS_POWR-3465): There are 0 decaps and 0 fillers in the design
+
+Ended Static Power Report Generation: (cpu=0:00:00, real=0:00:00,
+mem(process/total/peak)=2335.52MB/3919.92MB/2338.09MB)
+
+
+Output file is /home/vlsi11/comparison_data/approx/reports/power.rpt.
+<CMD> restoreDesign /home/vlsi11/exact_mac_final_submission/h_mac_final.enc h_mac
+% Begin load design ... (date=10/24 14:30:06, mem=2335.5M)
+**ERROR: (IMPSYT-7338):	The specified design session directory '/home/vlsi11/exact_mac_final_submission/h_mac_final.enc' could not be located as specified. Check your file system, correct the location, and try restoring the design again.
+
+
+ERROR: 
+
+
+    while executing
+"error $catchMsg"
+    (procedure "restoreDesign" line 33)
+
+
+<CMD> restoreDesign /home/vlsi11/comparison_data/approx/paper_h_mac_approx_final.enc paper_h_mac_approx
+% Begin load design ... (date=10/24 14:32:50, mem=2364.2M)
+**ERROR: (IMPSYT-7338):	The specified design session directory '/home/vlsi11/comparison_data/approx/paper_h_mac_approx_final.enc' could not be located as specified. Check your file system, correct the location, and try restoring the design again.
+
+
+ERROR: 
+
+
+    while executing
+"error $catchMsg"
+    (procedure "restoreDesign" line 33)
+
+
+<CMD> report_power -outfile /home/vlsi11/comparison_data/approx/reports/power.rpt
+env CDS_WORKAREA is set to /home/vlsi11/nithin_project2/EXACT_MAC_PROJECT
+Using Power View: worst_case.
+Begin Boundary Leakage Calculation
+Ended Boundary Leakage Calculation: (cpu=0:00:00, real=0:00:00,
+mem(process/total/peak)=2364.24MB/3919.92MB/2364.24MB)
+Begin Static Power Report Generation
+*
+
+
+
+Total Power
+-----------------------------------------------------------------------------------------
+Total Internal Power:        0.05173250 	   52.0288%
+Total Switching Power:       0.04763965 	   47.9125%
+Total Leakage Power:         0.00005836 	    0.0587%
+Total Power:                 0.09943051
+-----------------------------------------------------------------------------------------
+** INFO:  (VOLTUS_POWR-3465): There are 0 decaps and 0 fillers in the design
+
+Ended Static Power Report Generation: (cpu=0:00:00, real=0:00:00,
+mem(process/total/peak)=2364.24MB/3919.92MB/2364.24MB)
+
+
+Output file is /home/vlsi11/comparison_data/approx/reports/power.rpt.
+<CMD> restoreDesign /home/vlsi11/exact_mac_final_submission/h_mac_final.enc h_mac
+% Begin load design ... (date=10/24 14:32:51, mem=2364.2M)
+**ERROR: (IMPSYT-7338):	The specified design session directory '/home/vlsi11/exact_mac_final_submission/h_mac_final.enc' could not be located as specified. Check your file system, correct the location, and try restoring the design again.
+
+
+ERROR: 
+
+
+    while executing
+"error $catchMsg"
+    (procedure "restoreDesign" line 33)
+
+
+invalid command name "gui_fit"
+<CMD> dumpToGIF /home/vlsi11/presentation_package/exact_mac_layout.png
+<CMD> gui_zoom -factor 2.5
+
+Usage: gui_zoom [-help] [-to {x y} [-to_radius <float>]] [-selected  [-margin <integer>]] {-in  | -out  | -selected  | -to {x y} | -rect {x1 y1 x2 y2}}
+
+**ERROR: (IMPTCM-48):	"-factor" is not a legal option for command "gui_zoom". Either the current option or an option prior to it is not specified correctly.
+  
+<CMD> dumpToGIF /home/vlsi11/presentation_package/exact_mac_layout_detail.png
+invalid command name "gui_fit"
+<CMD> fit
+<CMD> dumpToGIF /home/vlsi11/presentation_package/layout_images/exact_mac_full_core.png
+<CMD> gui_zoom -in
+<CMD> gui_zoom -in
+<CMD> dumpToGIF /home/vlsi11/presentation_package/layout_images/exact_mac_detail_zoom.png
+<CMD> fit
+<CMD> restoreDesign /home/vlsi11/comparison_data/approx/paper_h_mac_approx_final.enc paper_h_mac_approx
+% Begin load design ... (date=10/24 14:38:31, mem=2401.4M)
+**ERROR: (IMPSYT-7338):	The specified design session directory '/home/vlsi11/comparison_data/approx/paper_h_mac_approx_final.enc' could not be located as specified. Check your file system, correct the location, and try restoring the design again.
+
+
+ERROR: 
+
+
+    while executing
+"error $catchMsg"
+    (procedure "restoreDesign" line 33)
+
+
+<CMD> fit
+<CMD> dumpToGIF /home/vlsi11/presentation_package/layout_images/approx_mac_full_core.png
+<CMD> gui_zoom -in
+<CMD> gui_zoom -in
+<CMD> dumpToGIF /home/vlsi11/presentation_package/layout_images/approx_mac_detail_zoom.png
+<CMD> fit
+<CMD> restoreDesign /home/vlsi11/exact_mac_final_submission/h_mac_final.enc h_mac
+% Begin load design ... (date=10/24 14:38:31, mem=2401.3M)
+**ERROR: (IMPSYT-7338):	The specified design session directory '/home/vlsi11/exact_mac_final_submission/h_mac_final.enc' could not be located as specified. Check your file system, correct the location, and try restoring the design again.
+
+
+ERROR: 
+
+
+    while executing
+"error $catchMsg"
+    (procedure "restoreDesign" line 33)
+
+
+<CMD> fit
+<CMD> fit
+invalid command name "write_gui_snapshot"
+<CMD> gui_zoom -in
+<CMD> gui_zoom -in
+invalid command name "write_gui_snapshot"
+<CMD> fit
+<CMD> restoreDesign /home/vlsi11/comparison_data/approx/paper_h_mac_approx_final.enc paper_h_mac_approx
+% Begin load design ... (date=10/24 14:41:21, mem=2403.8M)
+**ERROR: (IMPSYT-7338):	The specified design session directory '/home/vlsi11/comparison_data/approx/paper_h_mac_approx_final.enc' could not be located as specified. Check your file system, correct the location, and try restoring the design again.
+
+
+ERROR: 
+
+
+    while executing
+"error $catchMsg"
+    (procedure "restoreDesign" line 33)
+
+
+<CMD> report_power -outfile /home/vlsi11/comparison_data/approx/reports/power.rpt
+env CDS_WORKAREA is set to /home/vlsi11/nithin_project2/EXACT_MAC_PROJECT
+Using Power View: worst_case.
+Begin Boundary Leakage Calculation
+Ended Boundary Leakage Calculation: (cpu=0:00:00, real=0:00:00,
+mem(process/total/peak)=2403.77MB/3919.03MB/2414.46MB)
+Begin Static Power Report Generation
+*
+
+
+
+Total Power
+-----------------------------------------------------------------------------------------
+Total Internal Power:        0.05173250 	   52.0288%
+Total Switching Power:       0.04763965 	   47.9125%
+Total Leakage Power:         0.00005836 	    0.0587%
+Total Power:                 0.09943051
+-----------------------------------------------------------------------------------------
+** INFO:  (VOLTUS_POWR-3465): There are 0 decaps and 0 fillers in the design
+
+Ended Static Power Report Generation: (cpu=0:00:00, real=0:00:00,
+mem(process/total/peak)=2403.77MB/3919.03MB/2414.46MB)
+
+
+Output file is /home/vlsi11/comparison_data/approx/reports/power.rpt.
+
+--------------------------------------------------------------------------------
+Exiting Innovus on Sat Oct 24 15:13:56 2026
+  Total CPU time:     0:10:28
+  Total real time:    1:24:20
+  Peak memory (main): 2414.98MB
+
+
+*** Memory Usage v#1 (Current mem = 2403.973M, initial mem = 483.863M) ***
+*** Message Summary: 447 warning(s), 10 error(s)
+
+--- Ending "Innovus" (totcpu=0:10:27, real=1:24:10, mem=2404.0M) ---
