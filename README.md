@@ -53,7 +53,9 @@ MAC-45nm-physical-design/
 
 ---
 
-## ?? Functional Verification & SimVision Waveforms
+---
+
+## Functional Verification & SimVision Waveforms
 
 Simulations executed in Cadence SimVision verifying the 8-input parallel MAC datapath with inputs $a_i = 5$, $b_i = -6$, and $\text{acc\_in} = 0$:
 
