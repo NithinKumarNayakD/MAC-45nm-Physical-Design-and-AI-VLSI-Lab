@@ -50,3 +50,22 @@ MAC-45nm-physical-design/
 ├── synthesis/               # Cadence Genus TCL scripts and SDC timing constraints
 ├── physical_design/         # Cadence Innovus floorplanning, placement, and routing scripts
 └── docs/                    # PPA sign-off metrics, waveforms, and layout captures
+
+---
+
+## ?? Functional Verification & SimVision Waveforms
+
+Simulations executed in Cadence SimVision verifying the 8-input parallel MAC datapath with inputs $a_i = 5$, $b_i = -6$, and $\text{acc\_in} = 0$:
+
+### 1. Exact MAC Output (`mac_out = -240`)
+$$\text{Expected Result} = 8 \times (5 \times -6) + 0 = -240$$
+
+![Exact MAC Waveform](docs/images/exact_mac_waveform.png)
+
+---
+
+### 2. Approximate MAC Output (`mac_out = -208`)
+* **Simulated Output:** `-208`
+* **Error Delta:** $+32$ ($13.33\%$ relative error), resulting from lower-order approximate 4:2 compressor reduction.
+
+![Approx MAC Waveform](docs/images/approx_mac_waveform.png)
