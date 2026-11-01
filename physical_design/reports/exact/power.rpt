@@ -1,0 +1,82 @@
+*----------------------------------------------------------------------------------------
+*	Innovus 21.15-s110_1 (64bit) 09/23/2022 13:08 (Linux 3.10.0-693.el7.x86_64)
+*	
+*
+* 	Date & Time:	2026-Oct-24 14:15:27 (2026-Oct-24 08:45:27 GMT)
+*
+*----------------------------------------------------------------------------------------
+*
+*	Design: h_mac
+*
+*	Liberty Libraries used: 
+*	        worst_case: ../foundary/slow_vdd1v0_basicCells.lib
+*
+*	Power Domain used: 
+*
+*       Power View : worst_case
+*
+*       User-Defined Activity : N.A.
+*
+*       Activity File: N.A.
+*
+*       Hierarchical Global Activity: N.A.
+*
+*       Global Activity: N.A.
+*
+*       Sequential Element Activity: N.A.
+*
+*       Primary Input Activity: 0.200000
+*
+*       Default icg ratio: N.A.
+*
+*       Global Comb ClockGate Ratio: N.A.
+*
+*	Power Units = 1mW
+*
+*	Time Units = 1e-09 secs 
+*
+*       report_power -outfile exact_outputs/reports/power.rpt
+*
+-----------------------------------------------------------------------------------------
+
+
+Total Power 
+-----------------------------------------------------------------------------------------
+Total Internal Power:        0.05173250 	   52.0288%
+Total Switching Power:       0.04763965 	   47.9125%
+Total Leakage Power:         0.00005836 	    0.0587%
+Total Power:                 0.09943051 
+-----------------------------------------------------------------------------------------
+
+
+Group                           Internal   Switching     Leakage       Total  Percentage 
+                                Power      Power         Power         Power  (%)        
+-----------------------------------------------------------------------------------------
+Sequential                             0           0           0           0           0 
+Macro                                  0           0           0           0           0 
+IO                                     0           0           0           0           0 
+Combinational                    0.05173     0.04764   5.836e-05     0.09943         100 
+Clock (Combinational)                  0           0           0           0           0 
+Clock (Sequential)                     0           0           0           0           0 
+-----------------------------------------------------------------------------------------
+Total                            0.05173     0.04764   5.836e-05     0.09943         100 
+-----------------------------------------------------------------------------------------
+
+
+Rail                  Voltage   Internal   Switching     Leakage       Total  Percentage 
+                                Power      Power         Power         Power  (%)        
+-----------------------------------------------------------------------------------------
+Default                   0.9    0.05173     0.04764   5.836e-05     0.09943         100 
+
+
+-----------------------------------------------------------------------------------------
+*	Power Distribution Summary: 
+*                Highest Average Power: csa_tree_ADD_TC_OP_14_groupi_cdnfadd_010_24__2802 (ADDFX1):        0.0006548 
+*                Highest Leakage Power: csa_tree_ADD_TC_OP_14_groupi_cdnfadd_009_16__5107 (ADDFX1):        1.056e-07 
+*          Total Cap:      3.15609e-12 F
+*          Total instances in design:  1219
+*          Total instances in design with no power:     0
+*          Total instances in design with no activity:     0
+*          Total Fillers and Decap:     0
+-----------------------------------------------------------------------------------------
+
