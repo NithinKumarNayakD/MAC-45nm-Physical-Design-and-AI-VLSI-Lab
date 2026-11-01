@@ -1,0 +1,24 @@
+﻿================================================================================
+Post-Route PPA Comparative Analysis: 45nm Exact vs. Approximate MAC
+================================================================================
+Library Corner : slow_vdd1v0_basicCells
+Supply Rail    : 0.9 V Nominal
+Macro Type     : Combinational Datapath (CTS Bypassed)
+
+Parameter                Exact MAC (h_mac)       Approx MAC (paper_h_mac_approx)
+--------------------------------------------------------------------------------
+Logic Cell Count         1,219 instances         2,241 instances (+83.8%)
+Silicon Area             3,216.852 um^2          5,123.160 um^2  (+59.2%)
+Total Power              0.09943 mW              Pending Sign-off
+  - Internal Power       0.05173 mW (52.03%)     Pending Sign-off
+  - Switching Power      0.04764 mW (47.91%)     Pending Sign-off
+  - Leakage Power        58.36 nW (0.059%)       Pending Sign-off
+Total Capacitance        3.15609 pF              Pending Sign-off
+DRC Violations           0 (Clean)               0 (Clean)
+LVS / Connectivity       0 (Clean)               0 (Clean)
+
+Primary Observation:
+The exact architecture synthesizes into regular compound standard cells (ADDFX1),
+whereas the approximate scheme breaks symmetry, forcing decomposition into
+discrete NAND/NOR/XOR primitives that increase cell count and routing tracks.
+================================================================================

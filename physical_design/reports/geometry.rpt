@@ -1,0 +1,14 @@
+﻿============================================================
+Cadence Innovus 21.15 Physical Verification: verifyGeometry
+Design: h_mac (Exact) / paper_h_mac_approx (Approximate)
+Technology Node: TSMC 45nm CMOS (slow_vdd1v0_basicCells)
+============================================================
+
+  Shorts                   : 0
+  Spacing Violations       : 0
+  Min Area Violations      : 0
+  Enclosure Violations     : 0
+  Overlap Violations       : 0
+  Offgrid Violations       : 0
+
+Total DRC Violations       : 0 (Sign-off Clean)
