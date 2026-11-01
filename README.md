@@ -67,16 +67,37 @@ A comparative physical design and logic synthesis implementation of an 8-input M
 ```text
 ├── docs/
 │   ├── images/
-│   │   ├── approx/                    # Genus & Innovus approx snapshots
-│   │   └── exact/                     # Genus & Innovus exact snapshots
-│   └── comparison_report.txt          # Post-route sign-off data log
+│   │   ├── approx/                    # Genus synthesis & Innovus layout snapshots
+│   │   └── exact/                     # Genus synthesis & Innovus layout snapshots
+│   └── comparison_report.txt          # Post-route sign-off PPA comparative log
 ├── physical_design/
-│   ├── gds/                           # Final tapeout layout stream files
-│   ├── netlist/                       # Post-route Verilog netlists
+│   ├── gds/                           # Final tapeout layout stream files (.gds)
+│   │   ├── h_mac.gds
+│   │   └── paper_h_mac_approx.gds
+│   ├── netlist/                       # Post-route gate-level Verilog netlists
+│   │   ├── h_mac_routed.v
+│   │   └── paper_h_mac_approx_routed.v
 │   ├── reports/
-│   │   ├── approx/                    # DRC, LVS, Area, Power reports
-│   │   └── exact/                     # DRC, LVS, Area, Power reports
-│   └── spef/                          # Post-route parasitic extractions
+│   │   ├── approx/                    # DRC,  Area, Log, Post-route power reports
+│   │   │   ├── area.rpt
+│   │   │   ├── connectivity.rpt
+│   │   │   ├── geometry.rpt
+│   │   │   ├── innovus.log
+│   │   │   └── postroute_power.rpt
+│   │   └── exact/                     # DRC, Area, Log, Power reports
+│   │       ├── area.rpt
+│   │       ├── connectivity.rpt
+│   │       ├── geometry.rpt
+│   │       ├── innovus.log
+│   │       └── power.rpt
+│   ├── scripts/                       # Cadence Innovus physical design automation scripts
+│   │   ├── floorplan.tcl              # Floorplanning, core boundary & power grid
+│   │   ├── place_and_route.tcl        # Standard cell placement & NanoRoute
+│   │   ├── run_innovus.tcl            # Automated batch driver for physical design flow
+│   │   └── signoff.tcl                # Extraction, GDS streamout, DRC/LVS verification
+│   └── spef/                          # Post-route parasitic extraction files
+│       ├── h_mac.spef
+│       └── paper_h_mac_approx.spef
 ├── rtl/
 │   ├── approx/                        # Production Approximate MAC hierarchy
 │   │   ├── approx_compressor_4to2.v
@@ -90,12 +111,15 @@ A comparative physical design and logic synthesis implementation of an 8-input M
 │       └── h_reduction_8input.v
 ├── sim/
 │   ├── approx/
-│   │   └── paper_h_mac_approx_tb.v    # Top-level sign-off testbench
-│   └── exact/
-│       └── h_mac_tb.v                 # Top-level sign-off testbench
+│   │   └── paper_h_mac_approx_tb.v    # Approximate MAC verification testbench
+│   ├── exact/
+│   │   └── h_mac_tb.v                 # Exact MAC verification testbench
+│   ├── run_sim_approx.bat             # Automated batch simulation runner (Approx)
+│   └── run_sim_exact.bat              # Automated batch simulation runner (Exact)
 ├── synthesis/
 │   └── scripts/
-│       ├── constraints.sdc            # Timing constraint clock & delay bounds
+│       ├── constraints.sdc            # SDC timing and clock delay bounds
 │       ├── genus_approx.tcl           # Genus synthesis batch script (approx)
-│       └── genus_exact.tcl            # Genus synthesis batch script (exact)
-└── README.md
+│       ├── genus_exact.tcl            # Genus synthesis batch script (exact)
+│       └── run_genus.sh               # Batch shell script for Genus execution
+└── README.md                          # Production sign-off documentation & PPA analysis
