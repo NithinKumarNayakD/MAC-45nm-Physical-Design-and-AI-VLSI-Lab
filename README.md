@@ -6,9 +6,9 @@ A comparative physical design and logic synthesis implementation of an 8-input M
 
 ## 📊 Post-Route PPA & Sign-Off Summary
 
-* **Technology Node:** 45nm CMOS Standard Cell Library (`slow_vdd1v0_basicCells`)[cite: 24]
-* **Operating Supply:** Nominal 0.9V – 1.0V[cite: 24]
-* **Design Type:** Combinational Datapath (CTS Bypassed)[cite: 24]
+* **Technology Node:** 45nm CMOS Standard Cell Library (`slow_vdd1v0_basicCells`)
+* **Operating Supply:** Nominal 0.9V – 1.0V
+* **Design Type:** Combinational Datapath (CTS Bypassed)
 
 | Metric / Parameter | Exact MAC (`h_mac`) | Approx MAC (`paper_h_mac_approx`) | Delta / Trade-off |
 | :--- | :---: | :---: | :---: |
@@ -20,7 +20,6 @@ A comparative physical design and logic synthesis implementation of an 8-input M
 | ↳ *Internal Power* | 0.05173 mW (52.03%) | 0.1366 mW (41.24%) | Standard cell switching |
 | ↳ *Switching Power* | 0.04764 mW (47.91%) | 0.1946 mW (58.76%) | High wire load & net fanout |
 | ↳ *Leakage Power* | 58.36 nW (0.059%) | 306.79 nW (0.093%) | Static sub-threshold leakage |
-| **Total Capacitance** | **3.15609 pF** | Post-Route Extraction Queued | Lower parasitic load in exact |
 | **Design Rule Check (DRC)** | **0 Violations (Clean)** | **0 Violations (Clean)** | Production Sign-off |
 | **LVS / Connectivity** | **0 Violations (Clean)** | **0 Violations (Clean)** | Production Sign-off |
 
