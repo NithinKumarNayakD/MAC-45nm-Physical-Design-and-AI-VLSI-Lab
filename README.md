@@ -13,13 +13,14 @@ A comparative physical design and logic synthesis implementation of an 8-input M
 | Metric / Parameter | Exact MAC (`h_mac`) | Approx MAC (`paper_h_mac_approx`) | Delta / Trade-off |
 | :--- | :---: | :---: | :---: |
 | **Logic Cell Count (Post-Route)** | **1,219 instances** | 2,241 instances | +83.8% logic cell overhead |
-| **Silicon Core Area** | **3,216.852 µm²** | 5,123.160 µm² | +59.2% area increase |
+| **Silicon Core Area** | **3,216.852 µm²** | 5,123.160 µm² | +59.2% physical area overhead |
 | **Synthesis Gate Count** | 1,219 cells | 2,182 cells | +79.0% gate count |
 | **Synthesis Cell Area** | 3,216.852 µm² | 5,045.184 µm² | +56.8% synthesis cell area |
-| **Total Power** | **0.09943 mW** *(Post-Route)* | **0.3312 mW** *(Post-Synthesis)* | +233% dynamic overhead |
-| ↳ *Internal Power* | 0.05173 mW (52.03%) | 0.1366 mW (41.24%) | Standard cell switching |
-| ↳ *Switching Power* | 0.04764 mW (47.91%) | 0.1946 mW (58.76%) | High wire load & net fanout |
-| ↳ *Leakage Power* | 58.36 nW (0.059%) | 306.79 nW (0.093%) | Static sub-threshold leakage |
+| **Total Post-Route Power** | **0.09943 mW** | **0.14276 mW** | +43.6% power overhead |
+| ↳ *Internal Power* | 0.05173 mW (52.03%) | 0.08067 mW (56.51%) | Higher standard cell switching |
+| ↳ *Switching Power* | 0.04764 mW (47.91%) | 0.06198 mW (43.42%) | Wire capacitance charging |
+| ↳ *Leakage Power* | 58.36 nW (0.059%) | 102.94 nW (0.072%) | +76.4% static leakage |
+| **Total Capacitance** | **3.15609 pF** | **4.23045 pF** | +34.0% parasitic load |
 | **Design Rule Check (DRC)** | **0 Violations (Clean)** | **0 Violations (Clean)** | Production Sign-off |
 | **LVS / Connectivity** | **0 Violations (Clean)** | **0 Violations (Clean)** | Production Sign-off |
 
