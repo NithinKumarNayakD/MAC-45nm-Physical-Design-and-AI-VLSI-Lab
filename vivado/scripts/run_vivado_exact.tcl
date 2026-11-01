@@ -1,6 +1,6 @@
 # Vivado Non-Project Batch Flow: Exact MAC (h_mac)
 set part_num "xc7a35tcpg236-1"
-set out_dir "./fpga/reports/exact"
+set out_dir "./vivado/reports/exact"
 file mkdir $out_dir
 
 # Read shared top-level RTL
@@ -9,7 +9,7 @@ read_verilog rtl/exact/half_adder.v
 read_verilog rtl/exact/h_reduction_8input.v
 read_verilog rtl/exact/h_mult_8bit.v
 read_verilog rtl/exact/h_mac.v
-read_xdc fpga/constraints/mac_timing.xdc
+read_xdc vivado/constraints/mac_timing.xdc
 
 # Synthesis & Implementation
 synth_design -top h_mac -part $part_num -mode out_of_context

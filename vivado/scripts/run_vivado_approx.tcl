@@ -1,13 +1,13 @@
 # Vivado Non-Project Batch Flow: Approximate MAC (paper_h_mac_approx)
 set part_num "xc7a35tcpg236-1"
-set out_dir "./fpga/reports/approx"
+set out_dir "./vivado/reports/approx"
 file mkdir $out_dir
 
 # Read shared top-level RTL
 read_verilog rtl/approx/approx_compressor_4to2.v
 read_verilog rtl/approx/paper_h_mult_approx_8bit.v
 read_verilog rtl/approx/paper_h_mac_approx.v
-read_xdc fpga/constraints/mac_timing.xdc
+read_xdc vivado/constraints/mac_timing.xdc
 
 # Synthesis & Implementation
 synth_design -top paper_h_mac_approx -part $part_num -mode out_of_context
