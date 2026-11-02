@@ -1,5 +1,14 @@
 # 45nm ASIC Physical Design: Exact vs. Approximate MAC Architecture
 
+# 45nm ASIC Physical Design: Exact vs. Approximate MAC Architecture
+
+[![Technology](https://img.shields.io/badge/Technology-45nm_CMOS-blue.svg)]()
+[![EDA Tools](https://img.shields.io/badge/EDA-Cadence_Innovus_%7C_Genus_%7C_Xilinx_Vivado-orange.svg)]()
+[![Sign-off Verification](https://img.shields.io/badge/DRC%20%2F%20LVS-Clean%20(0%20Violations)-brightgreen.svg)]()
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+RTL-to-GDSII ASIC physical design and comparative Power-Performance-Area (PPA) analysis comparing an 8-bit Exact Multiply-Accumulate (`h_mac`) unit against an Approximate Multiply-Accumulate (`paper_h_mac_approx`) architecture in a 45nm CMOS standard-cell library.
+
 A comparative physical design and logic synthesis implementation of an 8-input Multiply-Accumulate (MAC) accelerator comparing an **Exact Architecture (`h_mac`)** against an **Approximate Architecture (`paper_h_mac_approx`)** using a **45nm CMOS standard-cell library** in **Cadence Genus** and **Cadence Innovus**.
 
 ---
