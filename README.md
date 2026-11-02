@@ -1,4 +1,4 @@
-# 45nm ASIC Physical Design: Exact vs. Approximate MAC Architecture
+# MAC-45nm ASIC Physical Design: Exact vs. Approximate MAC Architecture
 
 
 [![Technology](https://img.shields.io/badge/Technology-45nm_CMOS-blue.svg)]()
