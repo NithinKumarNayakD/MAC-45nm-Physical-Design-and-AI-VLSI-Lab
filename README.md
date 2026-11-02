@@ -16,7 +16,7 @@ A comparative physical design and logic synthesis implementation of an 8-input M
 
 * **Technology Node:** 45nm CMOS Standard Cell Library (`slow_vdd1v0_basicCells`)
 * **Operating Supply:** Nominal 0.9V – 1.0V
-* **Design Type:** Combinational Datapath (CTS Bypassed)
+* **Design Type:** Combinational Datapath 
 
 | Metric / Parameter | Exact MAC (`h_mac`) | Approx MAC (`paper_h_mac_approx`) | Delta / Trade-off |
 | :--- | :---: | :---: | :---: |
