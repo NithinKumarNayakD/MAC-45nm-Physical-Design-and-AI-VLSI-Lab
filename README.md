@@ -1,4 +1,4 @@
-# Design and Performance Analysis of Exact and Approximate MAC Units Using Hybrid Compressor Architecture
+﻿# Design and Performance Analysis of Exact and Approximate MAC Units Using Hybrid Compressor Architecture
 
 [![Technology](https://img.shields.io/badge/Technology-45nm_CMOS-blue.svg)]()
 [![EDA Tools](https://img.shields.io/badge/EDA-Cadence_Innovus_%7C_Genus_%7C_Xilinx_Vivado-orange.svg)]()
@@ -11,22 +11,22 @@ A comparative physical design and logic synthesis implementation of an 8-input M
 
 ---
 
-## 📊 Post-Route PPA & Sign-Off Summary
+## ðŸ“Š Post-Route PPA & Sign-Off Summary
 
 * **Technology Node:** 45nm CMOS Standard Cell Library (`slow_vdd1v0_basicCells`)
-* **Operating Supply:** Nominal 0.9V – 1.0V
+* **Operating Supply:** Nominal 0.9V â€“ 1.0V
 * **Design Type:** Combinational Datapath 
 
 | Metric / Parameter | Exact MAC (`h_mac`) | Approx MAC (`paper_h_mac_approx`) | Delta / Trade-off |
 | :--- | :---: | :---: | :---: |
 | **Logic Cell Count (Post-Route)** | **1,219 instances** | 2,241 instances | +83.8% logic cell overhead |
-| **Silicon Core Area** | **3,216.852 µm²** | 5,123.160 µm² | +59.2% physical area overhead |
+| **Silicon Core Area** | **3,216.852 ÂµmÂ²** | 5,123.160 ÂµmÂ² | +59.2% physical area overhead |
 | **Synthesis Gate Count** | 1,219 cells | 2,182 cells | +79.0% gate count |
-| **Synthesis Cell Area** | 3,216.852 µm² | 5,045.184 µm² | +56.8% synthesis cell area |
+| **Synthesis Cell Area** | 3,216.852 ÂµmÂ² | 5,045.184 ÂµmÂ² | +56.8% synthesis cell area |
 | **Total Post-Route Power** | **0.09943 mW** | **0.14276 mW** | +43.6% power overhead |
-| ↳ *Internal Power* | 0.05173 mW (52.03%) | 0.08067 mW (56.51%) | Higher standard cell switching |
-| ↳ *Switching Power* | 0.04764 mW (47.91%) | 0.06198 mW (43.42%) | Wire capacitance charging |
-| ↳ *Leakage Power* | 58.36 nW (0.059%) | 102.94 nW (0.072%) | +76.4% static leakage |
+| â†³ *Internal Power* | 0.05173 mW (52.03%) | 0.08067 mW (56.51%) | Higher standard cell switching |
+| â†³ *Switching Power* | 0.04764 mW (47.91%) | 0.06198 mW (43.42%) | Wire capacitance charging |
+| â†³ *Leakage Power* | 58.36 nW (0.059%) | 102.94 nW (0.072%) | +76.4% static leakage |
 | **Total Capacitance** | **3.15609 pF** | **4.23045 pF** | +34.0% parasitic load |
 | **Design Rule Check (DRC)** | **0 Violations (Clean)** | **0 Violations (Clean)** | Production Sign-off |
 | **LVS / Connectivity** | **0 Violations (Clean)** | **0 Violations (Clean)** | Production Sign-off |
@@ -36,7 +36,7 @@ A comparative physical design and logic synthesis implementation of an 8-input M
 
 ---
 
-## 🛠 EDA Flow & Implementation Snapshots
+## ðŸ›  EDA Flow & Implementation Snapshots
 
 ### 1. Logic Synthesis (Cadence Genus 21.1)
 
@@ -76,9 +76,9 @@ A comparative physical design and logic synthesis implementation of an 8-input M
 
 ---
 
-## 🌐 Part 2: AI VLSI LAB — Universal AI RTL Debugger & Engineering Workspace
+## ðŸŒ Part 2: AI VLSI LAB â€” Universal AI RTL Debugger & Engineering Workspace
 
-To bridge standalone RTL/ASIC physical design scripts with an interactive hardware engineering environment, **Part 2** introduces **AI VLSI LAB**—a full-stack web workspace integrating multi-file Verilog/SystemVerilog editing, AI-assisted RTL debugging, automated Icarus Verilog simulation, and real Xilinx Vivado FPGA synthesis and bitstream generation.
+To bridge standalone RTL/ASIC physical design scripts with an interactive hardware engineering environment, **Part 2** introduces **AI VLSI LAB**â€”a full-stack web workspace integrating multi-file Verilog/SystemVerilog editing, AI-assisted RTL debugging, automated Icarus Verilog simulation, and real Xilinx Vivado FPGA synthesis and bitstream generation.
 
 ![AI VLSI LAB Engineering Workspace](docs/images/ai_vlsi_lab_dashboard.png)
 
@@ -87,7 +87,7 @@ To bridge standalone RTL/ASIC physical design scripts with an interactive hardwa
 * **Unified Engineering Workspace & SQLite Persistence:** Tracks persisted RTL projects, live local EDA agent connectivity, toolchain readiness (**Icarus Verilog**, **Xilinx Vivado v2018.2**, **Cadence ASIC**), simulation pass/fail telemetry, and post-route FPGA metrics (`LUTs`, `FFs`, `WNS`).
 * **AI RTL Debugger & Verification Engine:** Automatically inspects compilation and simulation failure logs (syntax errors, port mismatches, missing testbench stimuli) to diagnose root causes and assist with RTL fixes.
 * **Automated Icarus Verilog Simulation:** Compiles and executes Verilog testbenches directly from the browser UI, reporting execution latency and verification pass/fail status.
-* **FPGA & Vivado Center:** Triggers real Xilinx Vivado synthesis, implementation, and bitstream generation (`BITSTREAM` stage) for arithmetic datapaths—including the **Exact MAC (`h_mac`)** and **Approximate MAC (`paper_h_mac_approx`)** units—to evaluate 6-input `LUT6` packing efficiency against 45nm standard-cell decomposition.
+* **FPGA & Vivado Center:** Triggers real Xilinx Vivado synthesis, implementation, and bitstream generation (`BITSTREAM` stage) for arithmetic datapathsâ€”including the **Exact MAC (`h_mac`)** and **Approximate MAC (`paper_h_mac_approx`)** unitsâ€”to evaluate 6-input `LUT6` packing efficiency against 45nm standard-cell decomposition.
 * **Quick-Start Sample Library & ASIC Reports:** Ships with one-click cloneable verification templates (Half Adder, Full Adder, 4-Bit Synchronous Counter, and buggy/corrected arithmetic benchmarks) alongside dedicated ASIC PPA report views.
 
 ### Running AI VLSI LAB Locally
@@ -102,74 +102,75 @@ npm run dev
 
 
 
-## 📁 Repository Directory Structure
+## ðŸ“ Repository Directory Structure
 
 ```text
-├── docs/
-│   ├── images/
-│   │   ├── approx/                    # Genus synthesis & Innovus layout snapshots
-│   │   └── exact/                     # Genus synthesis & Innovus layout snapshots
-│   └── comparison_report.txt          # Post-route sign-off PPA comparative log
-├── physical_design/
-│   ├── gds/                           # Final tapeout layout stream files (.gds)
-│   │   ├── h_mac.gds
-│   │   └── paper_h_mac_approx.gds
-│   ├── netlist/                       # Post-route gate-level Verilog netlists
-│   │   ├── h_mac_routed.v
-│   │   └── paper_h_mac_approx_routed.v
-│   ├── reports/
-│   │   ├── approx/                    # DRC,  Area, Log, Post-route power reports
-│   │   │   ├── area.rpt
-│   │   │   ├── connectivity.rpt
-│   │   │   ├── geometry.rpt
-│   │   │   ├── innovus.log
-│   │   │   └── postroute_power.rpt
-│   │   └── exact/                     # DRC, Area, Log, Power reports
-│   │       ├── area.rpt
-│   │       ├── connectivity.rpt
-│   │       ├── geometry.rpt
-│   │       ├── innovus.log
-│   │       └── power.rpt
-│   ├── scripts/                       # Cadence Innovus physical design automation scripts
-│   │   ├── floorplan.tcl              # Floorplanning, core boundary & power grid
-│   │   ├── place_and_route.tcl        # Standard cell placement & NanoRoute
-│   │   ├── run_innovus.tcl            # Automated batch driver for physical design flow
-│   │   └── signoff.tcl                # Extraction, GDS streamout, DRC/LVS verification
-│   └── spef/                          # Post-route parasitic extraction files
-│       ├── h_mac.spef
-│       └── paper_h_mac_approx.spef
-├── rtl/
-│   ├── approx/                        # Production Approximate MAC hierarchy
-│   │   ├── approx_compressor_4to2.v
-│   │   ├── paper_h_mac_approx.v
-│   │   └── paper_h_mult_approx_8bit.v
-│   └── exact/                         # Production Exact MAC hierarchy
-│       ├── full_adder.v
-│       ├── half_adder.v
-│       ├── h_mac.v
-│       ├── h_mult_8bit.v
-│       └── h_reduction_8input.v
-├── sim/
-│   ├── approx/
-│   │   └── paper_h_mac_approx_tb.v    # Approximate MAC verification testbench
-│   ├── exact/
-│   │   └── h_mac_tb.v                 # Exact MAC verification testbench
-│   ├── run_sim_approx.bat             # Automated batch simulation runner (Approx)
-│   └── run_sim_exact.bat              # Automated batch simulation runner (Exact)
-├├── synthesis/
-│   └── scripts/
-│       ├── constraints_approx.sdc     # Approximate MAC boundary timing constraints
-│       ├── constraints_exact.sdc      # Exact MAC boundary timing constraints
-│       ├── genus_approx.tcl           # Genus synthesis batch script (approx)
-│       └── genus_exact.tcl            # Genus synthesis batch script (exact)
-├── fpga/
-│   ├── constraints/
-│   │   └── mac_timing.xdc             # Xilinx Design Constraints (XDC)
-│   ├── reports/
-│   │   ├── approx/                    # Vivado LUT utilization & timing reports
-│   │   └── exact/                     # Vivado LUT utilization & timing reports
-│   └── scripts/
-│       ├── run_vivado_approx.tcl      # Batch non-project flow (Approx MAC)
-│       └── run_vivado_exact.tcl       # Batch non-project flow (Exact MAC)
+â”œâ”€â”€ docs/
+â”‚   â”œâ”€â”€ images/
+â”‚   â”‚   â”œâ”€â”€ approx/                    # Genus synthesis & Innovus layout snapshots
+â”‚   â”‚   â””â”€â”€ exact/                     # Genus synthesis & Innovus layout snapshots
+â”‚   â””â”€â”€ comparison_report.txt          # Post-route sign-off PPA comparative log
+â”œâ”€â”€ physical_design/
+â”‚   â”œâ”€â”€ gds/                           # Final tapeout layout stream files (.gds)
+â”‚   â”‚   â”œâ”€â”€ h_mac.gds
+â”‚   â”‚   â””â”€â”€ paper_h_mac_approx.gds
+â”‚   â”œâ”€â”€ netlist/                       # Post-route gate-level Verilog netlists
+â”‚   â”‚   â”œâ”€â”€ h_mac_routed.v
+â”‚   â”‚   â””â”€â”€ paper_h_mac_approx_routed.v
+â”‚   â”œâ”€â”€ reports/
+â”‚   â”‚   â”œâ”€â”€ approx/                    # DRC,  Area, Log, Post-route power reports
+â”‚   â”‚   â”‚   â”œâ”€â”€ area.rpt
+â”‚   â”‚   â”‚   â”œâ”€â”€ connectivity.rpt
+â”‚   â”‚   â”‚   â”œâ”€â”€ geometry.rpt
+â”‚   â”‚   â”‚   â”œâ”€â”€ innovus.log
+â”‚   â”‚   â”‚   â””â”€â”€ postroute_power.rpt
+â”‚   â”‚   â””â”€â”€ exact/                     # DRC, Area, Log, Power reports
+â”‚   â”‚       â”œâ”€â”€ area.rpt
+â”‚   â”‚       â”œâ”€â”€ connectivity.rpt
+â”‚   â”‚       â”œâ”€â”€ geometry.rpt
+â”‚   â”‚       â”œâ”€â”€ innovus.log
+â”‚   â”‚       â””â”€â”€ power.rpt
+â”‚   â”œâ”€â”€ scripts/                       # Cadence Innovus physical design automation scripts
+â”‚   â”‚   â”œâ”€â”€ floorplan.tcl              # Floorplanning, core boundary & power grid
+â”‚   â”‚   â”œâ”€â”€ place_and_route.tcl        # Standard cell placement & NanoRoute
+â”‚   â”‚   â”œâ”€â”€ run_innovus.tcl            # Automated batch driver for physical design flow
+â”‚   â”‚   â””â”€â”€ signoff.tcl                # Extraction, GDS streamout, DRC/LVS verification
+â”‚   â””â”€â”€ spef/                          # Post-route parasitic extraction files
+â”‚       â”œâ”€â”€ h_mac.spef
+â”‚       â””â”€â”€ paper_h_mac_approx.spef
+â”œâ”€â”€ rtl/
+â”‚   â”œâ”€â”€ approx/                        # Production Approximate MAC hierarchy
+â”‚   â”‚   â”œâ”€â”€ approx_compressor_4to2.v
+â”‚   â”‚   â”œâ”€â”€ paper_h_mac_approx.v
+â”‚   â”‚   â””â”€â”€ paper_h_mult_approx_8bit.v
+â”‚   â””â”€â”€ exact/                         # Production Exact MAC hierarchy
+â”‚       â”œâ”€â”€ full_adder.v
+â”‚       â”œâ”€â”€ half_adder.v
+â”‚       â”œâ”€â”€ h_mac.v
+â”‚       â”œâ”€â”€ h_mult_8bit.v
+â”‚       â””â”€â”€ h_reduction_8input.v
+â”œâ”€â”€ sim/
+â”‚   â”œâ”€â”€ approx/
+â”‚   â”‚   â””â”€â”€ paper_h_mac_approx_tb.v    # Approximate MAC verification testbench
+â”‚   â”œâ”€â”€ exact/
+â”‚   â”‚   â””â”€â”€ h_mac_tb.v                 # Exact MAC verification testbench
+â”‚   â”œâ”€â”€ run_sim_approx.bat             # Automated batch simulation runner (Approx)
+â”‚   â””â”€â”€ run_sim_exact.bat              # Automated batch simulation runner (Exact)
+â”œâ”œâ”€â”€ synthesis/
+â”‚   â””â”€â”€ scripts/
+â”‚       â”œâ”€â”€ constraints_approx.sdc     # Approximate MAC boundary timing constraints
+â”‚       â”œâ”€â”€ constraints_exact.sdc      # Exact MAC boundary timing constraints
+â”‚       â”œâ”€â”€ genus_approx.tcl           # Genus synthesis batch script (approx)
+â”‚       â””â”€â”€ genus_exact.tcl            # Genus synthesis batch script (exact)
+â”œâ”€â”€ fpga/
+â”‚   â”œâ”€â”€ constraints/
+â”‚   â”‚   â””â”€â”€ mac_timing.xdc             # Xilinx Design Constraints (XDC)
+â”‚   â”œâ”€â”€ reports/
+â”‚   â”‚   â”œâ”€â”€ approx/                    # Vivado LUT utilization & timing reports
+â”‚   â”‚   â””â”€â”€ exact/                     # Vivado LUT utilization & timing reports
+â”‚   â””â”€â”€ scripts/
+â”‚       â”œâ”€â”€ run_vivado_approx.tcl      # Batch non-project flow (Approx MAC)
+â”‚       â””â”€â”€ run_vivado_exact.tcl       # Batch non-project flow (Exact MAC)
 
-└── README.md                          # Production sign-off documentation & PPA analysis
+â””â”€â”€ README.md                          # Production sign-off documentation & PPA analysis
+
