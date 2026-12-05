@@ -1,4 +1,4 @@
-# Design and Performance Analysis of Exact and Approximate MAC Units Using Hybrid Compressor Architecture
+# Exact vs. Approximate MAC (45nm CMOS ASIC & FPGA) and AI VLSI LAB Engineering Workspace
 
 [![Technology](https://img.shields.io/badge/Technology-45nm_CMOS-blue.svg)]()
 [![EDA Tools](https://img.shields.io/badge/EDA-Cadence_Innovus_%7C_Genus_%7C_Xilinx_Vivado-orange.svg)]()
