@@ -102,7 +102,8 @@ npm run dev
 
 
 
-## 📁 Repository Directory Structure
+
+### 📁 Repository Directory Structure
 
 ```text
 ├── docs/
