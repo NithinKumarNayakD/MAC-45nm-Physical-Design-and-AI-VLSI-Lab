@@ -74,6 +74,33 @@ A comparative physical design and logic synthesis implementation of an 8-input M
 * **45nm Standard-Cell ASIC:** The approximate compressor logic decomposes into discrete gates (NAND/NOR/XOR), increasing post-route cell count (+83.8%) and routing congestion.
 * **Xilinx 7-Series FPGA:** Vivado packs combinational equations into flexible 6-input Look-Up Tables (LUT6), effectively absorbing Boolean irregularities and bridging the utilization gap between exact and approximate architectures.
 
+---
+
+## 🌐 Part 2: AI VLSI LAB — Universal AI RTL Debugger & Engineering Workspace
+
+To bridge standalone RTL/ASIC physical design scripts with an interactive hardware engineering environment, **Part 2** introduces **AI VLSI LAB**—a full-stack web workspace integrating multi-file Verilog/SystemVerilog editing, AI-assisted RTL debugging, automated Icarus Verilog simulation, and real Xilinx Vivado FPGA synthesis and bitstream generation.
+
+![AI VLSI LAB Engineering Workspace](docs/images/ai_vlsi_lab_dashboard.png)
+
+### Key Platform Modules & Capabilities
+
+* **Unified Engineering Workspace & SQLite Persistence:** Tracks persisted RTL projects, live local EDA agent connectivity, toolchain readiness (**Icarus Verilog**, **Xilinx Vivado v2018.2**, **Cadence ASIC**), simulation pass/fail telemetry, and post-route FPGA metrics (`LUTs`, `FFs`, `WNS`).
+* **AI RTL Debugger & Verification Engine:** Automatically inspects compilation and simulation failure logs (syntax errors, port mismatches, missing testbench stimuli) to diagnose root causes and assist with RTL fixes.
+* **Automated Icarus Verilog Simulation:** Compiles and executes Verilog testbenches directly from the browser UI, reporting execution latency and verification pass/fail status.
+* **FPGA & Vivado Center:** Triggers real Xilinx Vivado synthesis, implementation, and bitstream generation (`BITSTREAM` stage) for arithmetic datapaths—including the **Exact MAC (`h_mac`)** and **Approximate MAC (`paper_h_mac_approx`)** units—to evaluate 6-input `LUT6` packing efficiency against 45nm standard-cell decomposition.
+* **Quick-Start Sample Library & ASIC Reports:** Ships with one-click cloneable verification templates (Half Adder, Full Adder, 4-Bit Synchronous Counter, and buggy/corrected arithmetic benchmarks) alongside dedicated ASIC PPA report views.
+
+### Running AI VLSI LAB Locally
+
+```bash
+# Install dependencies and start the Vite dev server & local EDA agent
+npm install
+npm run dev
+
+# Open in your browser at:
+# [http://127.0.0.1:5173](http://127.0.0.1:5173)
+
+
 
 ## 📁 Repository Directory Structure
 
