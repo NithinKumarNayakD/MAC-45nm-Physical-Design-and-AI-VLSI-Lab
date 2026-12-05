@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# SQLite, env & Local Agent secrets
+.env
+backend/*.db
+backend/ai_config.json
+workspaces/
+agent/.agent_token
+agent/agent_config.json
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Icarus Verilog simulation artifacts
+*.vvp
+*.vcd
+*.out
+sim_temp/
+
+# Vivado generated FPGA outputs (keep folder layout)
+fpga_output/vivado_project/*
+!fpga_output/vivado_project/.gitkeep
+fpga_output/constraints/*
+!fpga_output/constraints/.gitkeep
+fpga_output/scripts/*
+!fpga_output/scripts/.gitkeep
+fpga_output/logs/*
+!fpga_output/logs/.gitkeep
+fpga_output/reports/*
+!fpga_output/reports/.gitkeep
+fpga_output/bitstream/*
+!fpga_output/bitstream/.gitkeep
+*.jou
+*.str
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

@@ -23,3 +23,8 @@ Thumbs.db
 Desktop.ini
 .DS_Store
 .vscode/
+node_modules/
+.env
+dist/
+__pycache__/
+.venv/
